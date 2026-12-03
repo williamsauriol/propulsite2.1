@@ -587,5 +587,76 @@
       "partages": 0,
       "vues": 0
     }
+  },
+  {
+    "slug": "fiche-sans-photos",
+    "angle": "Fiche Google sans photos de chantier",
+    "diapos": [
+      {
+        "titre": "Ta fiche n'a aucune photo. Le client hésite.",
+        "lignes": [],
+        "alt": "Diapo d'accroche : un seul grand titre centré, sans autre texte."
+      },
+      {
+        "titre": "Il compare trois fiches Google",
+        "lignes": [
+          "Il voit trois entrepreneurs dans sa ville, côte à côte.",
+          "Deux ont des photos de vrais travaux. La tienne est vide."
+        ],
+        "alt": "Diapo avec un titre en haut et deux lignes de texte qui décrivent la scène."
+      },
+      {
+        "titre": "Sans photo, il n'a rien pour te croire",
+        "lignes": [
+          "Ton travail est excellent, mais lui ne le voit pas.",
+          "Il appelle celui dont il a vu le résultat."
+        ],
+        "alt": "Diapo avec un titre en haut et deux lignes de texte sur ce que ça coûte."
+      },
+      {
+        "titre": "Ajoute 5 photos de chantier ce soir",
+        "lignes": [
+          "Prends celles de cet automne, dans ta galerie.",
+          "Choisis des travaux finis, pris de jour, en plan large.",
+          "Ouvre ta fiche Google et ajoute-les : 10 minutes."
+        ],
+        "alt": "Diapo avec un titre en haut et trois lignes de texte qui expliquent le geste."
+      },
+      {
+        "titre": "À garder : tes photos",
+        "lignes": [
+          "1. Cinq travaux finis, pris en plein jour.",
+          "2. Un plan large, un détail du travail.",
+          "3. Ajoute-les à ta fiche Google ce soir."
+        ],
+        "alt": "Diapo de rappel avec un titre court et trois étapes numérotées."
+      }
+    ],
+    "photo": "wood framing",
+    "legende": "Photos de chantier sur ta fiche Google : cinq photos à ajouter ce soir pour rassurer le client. Quand il compare des entrepreneurs, il regarde souvent les images avant de lire. Tes travaux finis de l'automne valent plus que n'importe quel slogan. Prends-en cinq dans ta galerie, en plein jour, et ajoute-les à ta fiche. Combien de photos y a-t-il sur la tienne ?",
+    "hashtags": [
+      "#construction",
+      "#quebec",
+      "#photoschantier"
+    ],
+    "date": "2026-12-03",
+    "format": "erreur",
+    "images": [
+      "2026-12-03-fiche-sans-photos-1.png",
+      "2026-12-03-fiche-sans-photos-2.png",
+      "2026-12-03-fiche-sans-photos-3.png",
+      "2026-12-03-fiche-sans-photos-4.png",
+      "2026-12-03-fiche-sans-photos-5.png"
+    ],
+    "videos": [
+      "2026-12-03-fiche-sans-photos-1.mp4",
+      "2026-12-03-fiche-sans-photos-2.mp4",
+      "2026-12-03-fiche-sans-photos-3.mp4",
+      "2026-12-03-fiche-sans-photos-4.mp4",
+      "2026-12-03-fiche-sans-photos-5.mp4"
+    ],
+    "publie": false,
+    "fond": "5/5 — Pexels « wood framing » — Marina Suvorova",
+    "jugement": "candidat 2 sur 3 (27/30) — Le titre sur la fiche sans photo m'arrête net parce que je me reconnais, et je peux ajouter cinq photos de ma galerie ce soir, gratuitement, sans rien inventer."
   }
 ]
