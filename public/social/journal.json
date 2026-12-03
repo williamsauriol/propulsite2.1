@@ -156,7 +156,7 @@
     "urlInstagram": "https://www.instagram.com/p/DdFg7OUDk5R/",
     "idInstagram": "17935660830365331",
     "mesures": {
-      "quand": "2026-11-25",
+      "quand": "2026-12-03",
       "likes": 4,
       "commentaires": 0,
       "portee": 14,
@@ -244,7 +244,7 @@
     "urlInstagram": "https://www.instagram.com/p/DdW0z6LDLGA/",
     "idInstagram": "18099719645034116",
     "mesures": {
-      "quand": "2026-11-25",
+      "quand": "2026-12-03",
       "likes": 2,
       "commentaires": 0,
       "portee": 16,
@@ -331,7 +331,7 @@
     "urlInstagram": "https://www.instagram.com/p/Ddo4CYHHeVp/",
     "idInstagram": "17969884563152136",
     "mesures": {
-      "quand": "2026-11-25",
+      "quand": "2026-12-03",
       "likes": 3,
       "commentaires": 0,
       "portee": 14,
@@ -579,13 +579,13 @@
     "facebookId": "1277763615427534_122140913679467492",
     "publieFacebookLe": "2026-11-25T22:12:38.640Z",
     "mesures": {
-      "quand": "2026-11-25",
-      "likes": 0,
+      "quand": "2026-12-03",
+      "likes": 1,
       "commentaires": 0,
-      "portee": 0,
+      "portee": 13,
       "sauvegardes": 0,
       "partages": 0,
-      "vues": 0
+      "vues": 38
     }
   },
   {
@@ -657,6 +657,8 @@
     ],
     "publie": false,
     "fond": "5/5 — Pexels « wood framing » — Marina Suvorova",
-    "jugement": "candidat 2 sur 3 (27/30) — Le titre sur la fiche sans photo m'arrête net parce que je me reconnais, et je peux ajouter cinq photos de ma galerie ce soir, gratuitement, sans rien inventer."
+    "jugement": "candidat 2 sur 3 (27/30) — Le titre sur la fiche sans photo m'arrête net parce que je me reconnais, et je peux ajouter cinq photos de ma galerie ce soir, gratuitement, sans rien inventer.",
+    "facebookId": "1277763615427534_122143262931467492",
+    "publieFacebookLe": "2026-12-03T15:40:52.379Z"
   }
 ]
