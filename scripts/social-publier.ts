@@ -274,7 +274,11 @@ ${e.hashtags.map((h) => (h.startsWith('#') ? h : `#${h}`)).join(' ')}`;
   });
   console.log(`  carrousel ${parent.id} assemblé`);
 
-  await new Promise((r) => setTimeout(r, 8000));
+  // Le parent aussi se traite en arriere-plan, et beaucoup plus longtemps
+  // quand ses enfants sont des videos. Une pause fixe de 8 s a fait echouer
+  // le 3 dec. 2026 (« Media ID is not available », 9007) : on attend donc
+  // que Meta dise FINISHED, comme pour chaque diapo.
+  await attendreTraitement(parent.id);
 
   // 3. La publication.
   const publie = await appeler(`${IG_USER_ID}/media_publish`, {
