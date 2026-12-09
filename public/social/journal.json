@@ -660,5 +660,75 @@
     "jugement": "candidat 2 sur 3 (27/30) — Le titre sur la fiche sans photo m'arrête net parce que je me reconnais, et je peux ajouter cinq photos de ma galerie ce soir, gratuitement, sans rien inventer.",
     "facebookId": "1277763615427534_122143262931467492",
     "publieFacebookLe": "2026-12-03T15:40:52.379Z"
+  },
+  {
+    "slug": "heures-des-fetes-fiche",
+    "angle": "heures des fêtes fiche Google",
+    "diapos": [
+      {
+        "titre": "Fiche ouverte à Noël, tu réponds pas. 3 gestes",
+        "lignes": [],
+        "alt": "Diapo d'ouverture avec un grand titre seul, sans autre texte : fiche ouverte à Noël, personne ne répond, trois gestes."
+      },
+      {
+        "titre": "Change tes heures des fêtes sur ta fiche",
+        "lignes": [
+          "Change les heures de Noël et du jour de l'An.",
+          "Sinon Google montre tes heures normales, même fermé."
+        ],
+        "alt": "Diapo du premier geste : un titre à l'impératif et deux lignes qui expliquent comment changer les heures des fêtes."
+      },
+      {
+        "titre": "Écris ta date de retour dans ta description",
+        "lignes": [
+          "Une phrase suffit : « Fermé du 24 déc. Retour le 4 janvier. »",
+          "Le client sait quand rappeler au lieu d'aller ailleurs."
+        ],
+        "alt": "Diapo du deuxième geste : un titre à l'impératif et deux lignes avec un exemple de phrase pour la description de la fiche."
+      },
+      {
+        "titre": "Cherche ton nom sur ton cell",
+        "lignes": [
+          "Regarde ce que le client voit : heures et numéro.",
+          "Si c'est faux, corrige-le avant de fermer l'appli."
+        ],
+        "alt": "Diapo du troisième geste : un titre à l'impératif et deux lignes pour vérifier sa fiche comme un client."
+      },
+      {
+        "titre": "La liste à garder",
+        "lignes": [
+          "Heures de Noël et du jour de l'An à jour",
+          "Date de retour dans la description",
+          "Ton nom cherché sur ton cell"
+        ],
+        "alt": "Diapo finale avec un titre court et trois lignes à cocher qui résument les trois gestes."
+      }
+    ],
+    "photo": "snowy construction site",
+    "legende": "Heures des fêtes sur ta fiche Google : mets-les à jour avant Noël, entrepreneur en construction. Si ta fiche dit ouvert et que personne répond, le client appelle le suivant. Trois gestes, moins de dix minutes, ce soir, sur ton cell. Change les heures, écris ta date de retour, puis cherche ton nom pour voir ce que le client voit. Garde la liste. Quand est-ce que tu fermes pour les fêtes ?",
+    "hashtags": [
+      "#entrepreneurconstruction",
+      "#quebec",
+      "#fichegoogle"
+    ],
+    "date": "2026-12-09",
+    "format": "liste",
+    "images": [
+      "2026-12-09-heures-des-fetes-fiche-1.png",
+      "2026-12-09-heures-des-fetes-fiche-2.png",
+      "2026-12-09-heures-des-fetes-fiche-3.png",
+      "2026-12-09-heures-des-fetes-fiche-4.png",
+      "2026-12-09-heures-des-fetes-fiche-5.png"
+    ],
+    "videos": [
+      "2026-12-09-heures-des-fetes-fiche-1.mp4",
+      "2026-12-09-heures-des-fetes-fiche-2.mp4",
+      "2026-12-09-heures-des-fetes-fiche-3.mp4",
+      "2026-12-09-heures-des-fetes-fiche-4.mp4",
+      "2026-12-09-heures-des-fetes-fiche-5.mp4"
+    ],
+    "publie": false,
+    "fond": "5/5 — Pexels « snowy construction site » — Zehra Gör",
+    "jugement": "candidat 1 sur 3 (25/30) — Elle tombe pile au bon moment avant les fêtes, touche directement ma fiche Google et me donne trois gestes que je peux faire ce soir sur mon cell, ce qui me fait penser que ces gens-là connaissent mon problème."
   }
 ]
