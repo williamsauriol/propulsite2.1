@@ -70,6 +70,25 @@ function lirePrete(jour: string): PubliPrete | null {
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
 }
 
+/**
+ * Le post prevu pour aujourd'hui OU un jour passe, pas encore publie.
+ * GitHub lance parfois la tache du mercredi le jeudi : chercher le seul
+ * fichier du jour raterait alors le post prepare.
+ */
+function pretEnRetard(jour: string, journal: EntreeJournal[]): PubliPrete | null {
+  if (!fs.existsSync(A_VENIR)) return null;
+  const faits = new Set(journal.map((e) => e.slug));
+  const nom = fs.readdirSync(A_VENIR)
+    .filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && n.slice(0, 10) <= jour)
+    .sort()
+    .reverse()
+    .find((n) => !faits.has(lirePrete(n.slice(0, 10))!.slug));
+  return nom ? lirePrete(nom.slice(0, 10)) : null;
+}
+
+/** Un post par semaine, pas plus, meme quand la tache part en retard. */
+const JOURS_ENTRE_POSTS = 5;
+
 /** Les sujets deja reserves pour plus tard : le robot ne doit pas les prendre. */
 function sujetsReserves(): string[] {
   if (!fs.existsSync(A_VENIR)) return [];
@@ -1171,12 +1190,18 @@ async function main() {
 
   const journal = lireJournal();
   const jour = new Date().toISOString().slice(0, 10);
-  if (journal.some((e) => e.date === jour)) {
-    console.log(`Une publication existe déjà pour le ${jour} — rien à faire.`);
+  // Lancee a la main un mercredi, la tache programmee peut quand meme partir
+  // le lendemain (GitHub la retarde quand ses serveurs sont pleins). Sans ce
+  // garde-fou, elle publierait un deuxieme post la meme semaine.
+  const recent = journal.find(
+    (e) => (Date.parse(jour) - Date.parse(e.date)) / 86400000 < JOURS_ENTRE_POSTS,
+  );
+  if (recent) {
+    console.log(`Un post existe déjà depuis le ${recent.date} — rien à faire cette semaine.`);
     return;
   }
 
-  const pret = lirePrete(jour);
+  const pret = pretEnRetard(jour, journal);
   const format = pret ? pret.format : formatSuivant(journal);
   console.log(`Format de la semaine : ${FICHES[format].nom}`);
 
