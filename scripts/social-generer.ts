@@ -55,6 +55,32 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(__dirname, '..');
 const DOSSIER = path.join(RACINE, 'public', 'social');
 const JOURNAL = path.join(DOSSIER, 'journal.json');
+/**
+ * Les publications ecrites d'avance, une par fichier `AAAA-MM-JJ.json`
+ * (une Publication + son `format`). Le jour venu, le robot la prend telle
+ * quelle au lieu d'en demander une a l'API, puis fait le reste : photos,
+ * images, son, journal.
+ */
+const A_VENIR = path.join(DOSSIER, 'a-venir');
+
+interface PubliPrete extends Publication { format: Format }
+
+function lirePrete(jour: string): PubliPrete | null {
+  const f = path.join(A_VENIR, `${jour}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+
+/** Les sujets deja reserves pour plus tard : le robot ne doit pas les prendre. */
+function sujetsReserves(): string[] {
+  if (!fs.existsSync(A_VENIR)) return [];
+  const jour = new Date().toISOString().slice(0, 10);
+  return fs.readdirSync(A_VENIR)
+    .filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && n.slice(0, 10) > jour)
+    .map((n) => {
+      const p: PubliPrete = JSON.parse(fs.readFileSync(path.join(A_VENIR, n), 'utf8'));
+      return `- ${p.angle} — « ${p.diapos[0].titre} » (prévu le ${n.slice(0, 10)})`;
+    });
+}
 
 const CLE = process.env.ANTHROPIC_API_KEY;
 
@@ -524,7 +550,10 @@ async function ecrireCandidats(format: Format, journal: EntreeJournal[]): Promis
   const aujourdhui = new Date().toLocaleDateString('fr-CA', {
     year: 'numeric', month: 'long', day: 'numeric',
   });
-  const dejaFaits = journal.slice(-12).map((e) => `- ${e.angle} — « ${e.diapos[0].titre} »`);
+  const dejaFaits = [
+    ...journal.slice(-12).map((e) => `- ${e.angle} — « ${e.diapos[0].titre} »`),
+    ...sujetsReserves(),
+  ];
   const evite = dejaFaits.length
     ? `\n\nDÉJÀ PUBLIÉ — choisis d'autres sujets :\n${dejaFaits.join('\n')}`
     : '';
@@ -1126,6 +1155,20 @@ async function main() {
     return;
   }
 
+  // --apercu AAAA-MM-JJ : rend une publication ecrite d'avance en
+  // apercu-N.png, sans photo ni son ni journal. Pour la relire avant le jour J.
+  const iApercu = process.argv.indexOf('--apercu');
+  if (iApercu > 0) {
+    const pret = lirePrete(process.argv[iApercu + 1]);
+    if (!pret) throw new Error(`aucun fichier ${process.argv[iApercu + 1]}.json dans ${A_VENIR}`);
+    const { format: f, ...p } = pret;
+    const probleme = verifier(p, f);
+    if (probleme) throw new Error(`publication refusée : ${probleme}`);
+    const noms = await rendre(p, f, new Array(NB_DIAPOS).fill(null), (n) => `apercu-${n + 1}.png`);
+    console.log(`Aperçu rendu : ${noms.join(', ')}`);
+    return;
+  }
+
   const journal = lireJournal();
   const jour = new Date().toISOString().slice(0, 10);
   if (journal.some((e) => e.date === jour)) {
@@ -1133,10 +1176,23 @@ async function main() {
     return;
   }
 
-  const format = formatSuivant(journal);
+  const pret = lirePrete(jour);
+  const format = pret ? pret.format : formatSuivant(journal);
   console.log(`Format de la semaine : ${FICHES[format].nom}`);
 
-  const { p, jugement } = await demander(format, journal);
+  let p: Publication;
+  let jugement: string;
+  if (pret) {
+    // Ecrite d'avance : on la verifie comme les autres, mais un refus arrete
+    // tout. Repartir sur l'API cacherait qu'elle n'est jamais sortie.
+    const { format: _f, ...reste } = pret;
+    const probleme = verifier(reste, format);
+    if (probleme) throw new Error(`publication écrite d'avance refusée : ${probleme}`);
+    p = reste;
+    jugement = 'écrite d’avance, relue avec William';
+  } else {
+    ({ p, jugement } = await demander(format, journal));
+  }
   console.log(`Retenu : ${p.angle} — ${jugement}`);
   p.diapos.forEach((d, i) => console.log(`  ${i + 1}. ${d.titre}`));
 
