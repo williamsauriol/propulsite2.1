@@ -156,7 +156,7 @@
     "urlInstagram": "https://www.instagram.com/p/DdFg7OUDk5R/",
     "idInstagram": "17935660830365331",
     "mesures": {
-      "quand": "2026-12-09",
+      "quand": "2026-12-10",
       "likes": 4,
       "commentaires": 0,
       "portee": 14,
@@ -244,7 +244,7 @@
     "urlInstagram": "https://www.instagram.com/p/DdW0z6LDLGA/",
     "idInstagram": "18099719645034116",
     "mesures": {
-      "quand": "2026-12-09",
+      "quand": "2026-12-10",
       "likes": 2,
       "commentaires": 0,
       "portee": 17,
@@ -331,7 +331,7 @@
     "urlInstagram": "https://www.instagram.com/p/Ddo4CYHHeVp/",
     "idInstagram": "17969884563152136",
     "mesures": {
-      "quand": "2026-12-09",
+      "quand": "2026-12-10",
       "likes": 3,
       "commentaires": 0,
       "portee": 15,
@@ -579,7 +579,7 @@
     "facebookId": "1277763615427534_122140913679467492",
     "publieFacebookLe": "2026-11-25T22:12:38.640Z",
     "mesures": {
-      "quand": "2026-12-09",
+      "quand": "2026-12-10",
       "likes": 1,
       "commentaires": 0,
       "portee": 15,
@@ -655,11 +655,23 @@
       "2026-12-03-fiche-sans-photos-4.mp4",
       "2026-12-03-fiche-sans-photos-5.mp4"
     ],
-    "publie": false,
+    "publie": true,
     "fond": "5/5 — Pexels « wood framing » — Marina Suvorova",
     "jugement": "candidat 2 sur 3 (27/30) — Le titre sur la fiche sans photo m'arrête net parce que je me reconnais, et je peux ajouter cinq photos de ma galerie ce soir, gratuitement, sans rien inventer.",
     "facebookId": "1277763615427534_122143262931467492",
-    "publieFacebookLe": "2026-12-03T15:40:52.379Z"
+    "publieFacebookLe": "2026-12-03T15:40:52.379Z",
+    "publieLe": "2026-12-10T04:00:50.438Z",
+    "urlInstagram": "https://www.instagram.com/p/DgwPwpPgg3Q/",
+    "idInstagram": "18183097453444524",
+    "mesures": {
+      "quand": "2026-12-10",
+      "likes": 0,
+      "commentaires": 0,
+      "portee": 0,
+      "sauvegardes": 0,
+      "partages": 0,
+      "vues": 0
+    }
   },
   {
     "slug": "heures-des-fetes-fiche",
@@ -736,13 +748,13 @@
     "facebookId": "1277763615427534_122144909115467492",
     "publieFacebookLe": "2026-12-09T23:48:25.422Z",
     "mesures": {
-      "quand": "2026-12-09",
-      "likes": 0,
+      "quand": "2026-12-10",
+      "likes": 1,
       "commentaires": 0,
-      "portee": 0,
+      "portee": 8,
       "sauvegardes": 0,
       "partages": 0,
-      "vues": 0
+      "vues": 23
     }
   }
 ]
