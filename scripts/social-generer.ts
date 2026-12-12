@@ -740,7 +740,9 @@ function gabarit(
 
   // Ou va la photo : en bandeau sur l'ouverture claire, sous le voile sur les
   // diapos sombres, nulle part sur l'aplat cyan et sur le papier.
-  const bandeau = look === 'clair' && ouverture;
+  // Sur la liste, chaque diapo a son bandeau : le gros numero cyan vient
+  // chevaucher le bas de la photo. Sans lui, quatre diapos de papier uni.
+  const bandeau = look === 'clair' && !fin;
   const sousVoile = look === 'sombre' || (look === 'contraste' && !ouverture);
   let decor = '';
   if (bandeau) {
@@ -799,10 +801,15 @@ function gabarit(
   /* Le voile fixe le contraste. Au plus clair (72 % d'opacite en haut), du
      blanc pur sur le marine garde un rapport bien au-dela du 4,5:1 exige,
      quelle que soit la photo en dessous. */
+  /* Le voile s'ouvre en haut, ou il n'y a que l'etiquette : la photo s'y voit
+     pour vrai. Il se referme avant le titre (a ~30 % de la hauteur) : a 62 %
+     d'opacite, du blanc garde plus de 6:1 meme sur une photo blanche.
+     Avant le 11 dec. 2026, 72 % partout en haut : la photo ne se voyait plus. */
   .voile {
     position:absolute; inset:0;
     background:linear-gradient(180deg,
-      rgba(5,10,21,.72) 0%, rgba(5,10,21,.84) 42%, rgba(5,10,21,.94) 100%);
+      rgba(5,10,21,.66) 0%, rgba(5,10,21,.34) 11%, rgba(5,10,21,.30) 19%,
+      rgba(5,10,21,.66) 31%, rgba(5,10,21,.88) 50%, rgba(5,10,21,.95) 100%);
   }
   .halo {
     position:absolute; top:-260px; left:50%; transform:translateX(-50%);
@@ -881,6 +888,20 @@ function gabarit(
     font-weight:900; font-size:132px; line-height:184px; text-align:center; margin-bottom:44px;
   }
   body.clair.corps .titre { margin-bottom:36px; }
+  /* Bandeau plus bas que celui de l'ouverture. Le numero est pose a cheval
+     sur son bord, toujours au meme endroit, meme quand la diapo est resserree. */
+  body.clair.corps .bande { height:400px; }
+  body.clair.corps main { position:static; flex:1; padding-top:410px; }
+  body.clair.corps .etiquette { color:#fff; }
+  body.clair.corps .compteur { color:rgba(255,255,255,.7); }
+  body.clair.corps .numero, body.clair.corps.serre .numero {
+    position:absolute; top:308px; left:84px; margin:0;
+    width:184px; height:184px; line-height:184px; font-size:132px;
+    box-shadow:0 24px 48px rgba(5,10,21,.28);
+  }
+  /* L'etiquette du haut reste lisible meme sur une photo tres claire. */
+  header { text-shadow:0 2px 14px rgba(5,10,21,.7); }
+  body.contraste.ouverture header, body.clair.fin header { text-shadow:none; }
   .coche { display:flex; align-items:flex-start; gap:24px; }
   .case {
     flex:none; width:48px; height:48px; border:5px solid var(--marine); border-radius:10px;
@@ -970,8 +991,16 @@ async function rendre(
         const dernier = main.lastElementChild || main;
         const premier = main.firstElementChild || main;
         // Le plafond : le bas du bandeau photo s'il y en a un, sinon l'en-tete.
-        const toit = (document.querySelector('.bande') || document.querySelector('header')!).getBoundingClientRect().bottom;
+        // Le numero de la liste chevauche son bandeau expres : seul celui de
+        // l'ouverture sert de plafond.
+        const toit = (document.querySelector('body.ouverture .bande') || document.querySelector('header')!).getBoundingClientRect().bottom;
+        // Sur les cotes aussi : un mot trop long pour la grosse police ne passe
+        // pas a la ligne, il sort de l'image (« ENTREPRENEUR », 11 dec. 2026).
+        const large = [...main.querySelectorAll('*')].some(
+          (e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth - 24,
+        );
         return (
+          large ||
           dernier.getBoundingClientRect().bottom > pied.getBoundingClientRect().top - 24 ||
           premier.getBoundingClientRect().top < toit + 12
         );
@@ -1167,6 +1196,14 @@ async function main() {
       if (probleme) console.log(`  (${format}) le contenu d'essai ne passerait pas : ${probleme}`);
       let fonds: (string | null)[] = new Array(NB_DIAPOS).fill(null);
       if (avecFond) fonds = (await chercherFonds(p, i)).fonds;
+      // --image <fichier> : une image locale comme fond, pour juger le look
+      // sans cle Pexels.
+      const iImage = process.argv.indexOf('--image');
+      if (iImage > 0) {
+        const f = process.argv[iImage + 1];
+        const type = f.endsWith('.png') ? 'image/png' : f.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+        fonds.fill(`data:${type};base64,${fs.readFileSync(f).toString('base64')}`);
+      }
       const noms = await rendre(p, format, fonds, (n) => `essai-gabarit-${format}-${n + 1}.png`);
       console.log(`Essai « ${format} » rendu : ${noms.join(', ')}`);
       if (process.argv.includes('--son')) sonoriser(DOSSIER, noms, i);

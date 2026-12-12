@@ -1,0 +1,49 @@
+{
+  "format": "erreur",
+  "slug": "categorie-fiche-vague",
+  "angle": "Catégorie de fiche Google trop vague",
+  "diapos": [
+    {
+      "titre": "Ta catégorie Google est floue. Tu sors pas.",
+      "lignes": [],
+      "alt": "Diapo d'accroche : un seul grand titre centré, sans autre texte."
+    },
+    {
+      "titre": "Le client tape son besoin, pas ton titre",
+      "lignes": [
+        "Il cherche « couvreur Saint-Jérôme », pas « entrepreneur ».",
+        "Google lit ta catégorie pour savoir quand te montrer."
+      ],
+      "alt": "Diapo avec un titre en haut et deux lignes qui décrivent la recherche du client."
+    },
+    {
+      "titre": "Tes concurrents sortent avant toi",
+      "lignes": [
+        "Leur fiche dit le métier que le client a tapé.",
+        "La tienne, trop vague, peut glisser plus bas dans la liste."
+      ],
+      "alt": "Diapo avec un titre en haut et deux lignes sur ce que ça coûte."
+    },
+    {
+      "titre": "Choisis la catégorie de ton vrai métier",
+      "lignes": [
+        "Ouvre ta fiche Google et modifie la catégorie principale.",
+        "Prends la plus précise : couvreur, électricien, plombier…",
+        "Ajoute tes autres services en catégories secondaires."
+      ],
+      "alt": "Diapo avec un titre en haut et trois lignes qui expliquent le geste."
+    },
+    {
+      "titre": "À garder : ta catégorie",
+      "lignes": [
+        "1. La principale : ton métier, le plus précis possible.",
+        "2. Les secondaires : tes autres services.",
+        "3. Relis-la chaque fois que tu ajoutes un service."
+      ],
+      "alt": "Diapo de rappel avec un titre court et trois étapes numérotées."
+    }
+  ],
+  "photo": "roof shingles",
+  "legende": "Catégorie de fiche Google pour entrepreneur : choisis ton vrai métier, pas juste « entrepreneur ». Google se sert de ta catégorie principale pour savoir à quelles recherches te montrer. Quand un client tape « couvreur » ou « électricien » avec sa ville, une catégorie vague peut te laisser de côté. Ça se change en cinq minutes, de ton cell. C'est quoi, la catégorie principale de ta fiche?",
+  "hashtags": ["#construction", "#quebec", "#fichegoogle"]
+}
