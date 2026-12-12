@@ -231,7 +231,7 @@ function matierePremiere(): string {
  * le lecteur, les interdits. Le format de la semaine arrive a part.
  */
 const REGLES = `Tu écris pour le compte Instagram de Propulsite, l'agence de marketing web de
-William Sauriol. William a été charpentier-menuisier avant de faire du web. Il
+William Sauriol. William travaille encore sur des chantiers de rénovation. Il
 travaille seulement avec des entrepreneurs en construction du Québec.
 
 QUI LIT : un entrepreneur en construction québécois, 30 à 55 ans, sur son
@@ -953,7 +953,7 @@ function gabarit(
     ${
       ouverture
         ? '<div class="glisse">Glisse<span class="fleche">&rsaquo;</span></div>'
-        : '<div class="metier">Par un ancien<br>charpentier</div>'
+        : '<div class="metier">Par un gars<br>de chantier</div>'
     }
   </footer>
 </body></html>`;

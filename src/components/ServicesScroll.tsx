@@ -36,7 +36,11 @@ import { LOGOS_SERVICES } from './logosServices';
  * le texte, il a sa place.
  */
 
-const SERVICES_ACCUEIL = SERVICES.slice(0, 6);
+// Le site web et la fiche Google (domination-google) forment l'offre principale,
+// presentee plus haut (OffrePrincipale). Ici, seulement les options.
+const OFFRE = ['conception-site-web', 'domination-google'];
+const SERVICES_ACCUEIL = SERVICES.slice(0, 6).filter((s) => !OFFRE.includes(s.slug));
+const TOTAL = String(SERVICES_ACCUEIL.length).padStart(2, '0');
 
 // Le nom court pour les pastilles. Le nom complet reste dans le bloc du
 // service : ici on veut la reconnaissance, pas l'exactitude commerciale.
@@ -159,14 +163,14 @@ export default function ServicesScroll() {
         {/* ── En-tête ──────────────────────────────────────────────────── */}
         <div className="text-center mb-10 md:mb-14">
           <span className="inline-block text-accent-blue text-[11px] md:text-xs font-bold tracking-[3px] uppercase mb-5">
-            Six services · Un seul métier
+            En option
           </span>
           <h2 className="text-[42px] md:text-7xl font-black mb-6 text-3d uppercase italic leading-[0.95]">
-            Nos expertises
+            Pour aller plus loin
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-accent-blue to-cyan-300 rounded-full mx-auto mb-6" />
           <p className="text-white/50 text-[15px] md:text-lg max-w-xl mx-auto">
-            Tout ce dont un entrepreneur a besoin pour bâtir une présence en ligne indestructible.
+            Une fois votre site et votre fiche en place, ces services peuvent s’ajouter. Seulement si vous en avez besoin.
           </p>
         </div>
 
@@ -186,7 +190,7 @@ export default function ServicesScroll() {
 
           {/* Rail gauche : les pastilles viennent s'y ranger. */}
           <div>
-            <nav aria-label="Les six expertises" className="sticky top-28 flex flex-col gap-2">
+            <nav aria-label="Les services en option" className="sticky top-28 flex flex-col gap-2">
               {enRail && SERVICES_ACCUEIL.map((s, i) => (
                 <Pastille key={s.slug} service={s} courant={actif === i} />
               ))}
@@ -208,7 +212,7 @@ export default function ServicesScroll() {
                     className="hidden lg:block text-sm font-black tabular-nums tracking-widest mb-4 transition-colors duration-500"
                     style={{ color: courant ? s.color : 'rgba(255,255,255,0.18)' }}
                   >
-                    {String(i + 1).padStart(2, '0')} / 06
+                    {String(i + 1).padStart(2, '0')} / {TOTAL}
                   </span>
 
                   <h3
@@ -255,7 +259,7 @@ export default function ServicesScroll() {
           <div className="hidden lg:block">
             <div className="sticky top-0 h-screen flex flex-col items-center justify-center gap-8">
               <span className="text-white/30 text-[11px] font-bold tracking-[3px] uppercase">
-                Nos expertises
+                En option
               </span>
 
               <div className="relative w-[340px] h-[340px] flex items-center justify-center">

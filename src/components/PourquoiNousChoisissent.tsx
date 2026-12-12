@@ -89,7 +89,7 @@ const CARTES = [
     icone: <Search className="w-6 h-6" />,
     titre: 'Perdu dans Google ?',
     texte:
-      "Vos concurrents prennent toute la place ? Nous vous propulsons en tête des résultats locaux pour que les bons clients vous trouvent en premier.",
+      "Vos concurrents prennent toute la place ? On travaille votre fiche Google et votre site pour que les clients de votre secteur vous trouvent.",
     lien: '/blog/invisible-google',
     image: '/images/entrepreneur-au-telephone.webp',
     alt: 'Entrepreneur en construction répondant à un appel de client',

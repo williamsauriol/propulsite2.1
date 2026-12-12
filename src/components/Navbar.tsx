@@ -34,7 +34,7 @@ export default function Navbar() {
     { name: 'Services', path: '/services' },
     { name: 'GEO', path: '/geo' },
     { name: 'À Propos', path: '/a-propos' },
-    { name: 'Blog', path: '/blog' },
+    { name: 'Blogue', path: '/blog' },
     { name: 'Contact', path: '/contact' },
   ];
 

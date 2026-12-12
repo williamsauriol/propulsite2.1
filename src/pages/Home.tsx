@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import GeoTeaser from '../components/GeoTeaser';
 import ServicesScroll from '../components/ServicesScroll';
+import OffrePrincipale from '../components/OffrePrincipale';
+import SurLesChantiers from '../components/SurLesChantiers';
 import PourquoiNousChoisissent from '../components/PourquoiNousChoisissent';
 import CarteRelief from '../components/CarteRelief';
 import PretADecoller from '../components/PretADecoller';
@@ -35,7 +37,7 @@ export default function Home() {
               <span className="block text-accent-blue text-glow-blue italic text-[0.62em] md:text-[0.66em]">ENTREPRISE DE CONSTRUCTION</span>
             </h1>
             <p className="text-xl md:text-2xl text-white/70 mb-10 max-w-2xl leading-relaxed">
-              Nous aidons les <span className="text-white font-bold">entrepreneurs en construction au Québec</span> à dominer leur marché local grâce au marketing numérique.
+              Nous aidons les <span className="text-white font-bold">entrepreneurs en construction au Québec</span> à se faire trouver et appeler : un site web et une fiche Google, montés ensemble.
             </p>
             <div className="flex flex-wrap gap-6 justify-center">
               <Link to="/funnel" className="px-10 py-5 bubble-glass text-white font-black hover:text-accent-blue transform hover:-translate-y-1">
@@ -49,10 +51,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Nos expertises — defilement, logo colle a droite */}
+      {/* L'offre principale : site web + fiche Google. */}
+      <OffrePrincipale />
+
+      {/* Le vrai avantage : William est encore sur les chantiers. */}
+      <SurLesChantiers />
+
+      {/* Les autres services, en option — defilement, logo colle a droite */}
       <ServicesScroll />
 
-      {/* La notification GEO vient APRES les expertises : une fois les six
+      {/* La notification GEO vient APRES les options : une fois les
           services vus, on decouvre celui dont personne ne parle encore. */}
       <GeoTeaser />
 

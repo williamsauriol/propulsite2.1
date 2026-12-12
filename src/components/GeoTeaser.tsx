@@ -110,7 +110,7 @@ export default function GeoTeaser() {
                 </p>
 
                 <span className="inline-flex items-center gap-1.5 text-accent-blue text-[10.5px] font-bold uppercase tracking-widest transition-all group-hover:gap-2.5">
-                  C'est le GEO <ArrowRight className="w-3 h-3" />
+                  Le GEO : être recommandé par l'IA <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
             </Link>
