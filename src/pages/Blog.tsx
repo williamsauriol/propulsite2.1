@@ -45,7 +45,7 @@ function titreComplet(a: (typeof PAIN_POINTS_ARTICLES)[number]) {
 
 export default function Blog() {
   usePageMeta(
-    'Blog marketing pour compagnies de construction | Propulsite',
+    'Blogue : marketing web pour entrepreneurs en construction | Propulsite',
     'Conseils marketing numérique pour entrepreneurs en construction au Québec : SEO local, Google Ads, image de marque, réseaux sociaux et génération de leads.',
   );
 

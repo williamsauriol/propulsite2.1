@@ -5,11 +5,12 @@ import { Link } from 'react-router-dom';
 import { SERVICES } from '../constants/services';
 import { LOGOS_SERVICES } from '../components/logosServices';
 import { usePageMeta } from '../hooks/usePageMeta';
+import SurLesChantiers from '../components/SurLesChantiers';
 
 export default function About() {
   usePageMeta(
-    'À Propos – Propulsite | Agence marketing construction Québec',
-    'Découvrez l’histoire de Propulsite, agence fondée par William Sauriol, expert en marketing numérique pour les entrepreneurs en construction au Québec.'
+    'À propos : un gars de chantier qui fait des sites web | Propulsite',
+    'William Sauriol fait encore de la rénovation sur les chantiers. Il bâtit le site web et la fiche Google des entrepreneurs en construction du Québec.'
   );
   return (
     <div className="pt-32 pb-24 px-6 relative z-10 overflow-hidden min-h-screen">
@@ -127,7 +128,7 @@ export default function About() {
 
             <div className="space-y-4 text-white/70 text-lg leading-relaxed mb-10">
               <p>
-                Bonjour! Moi c'est William. J'ai travaillé en tant que charpentier-menuisier. Je connais bien la réalité des chantiers et les défis auxquels vous faites face au quotidien. J'ai fondé Propulsite parce que j'ai toujours cru que chaque entrepreneur en construction mérite une présence en ligne à la hauteur de la qualité de son travail.
+                Bonjour! Moi c'est William. Je travaille encore sur des chantiers de rénovation. Je connais bien la réalité des chantiers et les défis auxquels vous faites face au quotidien. J'ai fondé Propulsite parce que j'ai toujours cru que chaque entrepreneur en construction mérite une présence en ligne à la hauteur de la qualité de son travail.
               </p>
               <p>
                 Passionné par le marketing numérique, le design et les stratégies de croissance, j'accompagne mes clients avec une approche directe et humaine. Pas de langue de bois — juste des solutions concrètes qui fonctionnent.
@@ -159,6 +160,12 @@ export default function About() {
           </div>
         </section>
 
+      </div>
+
+      {/* Encore sur les chantiers (déplacé de l'accueil, 14 déc. 2026). */}
+      <SurLesChantiers />
+
+      <div className="container mx-auto max-w-5xl">
         {/* CTA */}
         <motion.section
           initial={{ scale: 0.95 }}

@@ -10,8 +10,9 @@ import { ArrowRight, Check, Globe, MapPin, Plus } from 'lucide-react';
  * [...] on peut mettre site web, puis la fiche Google aussi. » Les autres
  * services passent en options, plus bas (ServicesScroll).
  *
- * Les deux cartes se chevauchent et le « + » est posé sur la jointure :
- * c'est une seule offre en deux morceaux, pas deux produits côte à côte.
+ * Les deux cartes ont la même taille (William, 14 déc. 2026 : la fiche
+ * Google doit être aussi grosse que le site). Le « + » est posé entre les
+ * deux : c'est une seule offre en deux morceaux.
  */
 
 const MORCEAUX = [
@@ -53,12 +54,13 @@ export default function OffrePrincipale() {
             Un site web et votre fiche Google, <span className="text-accent-blue">montés ensemble</span>
           </h2>
           <p className="text-white/60 max-w-2xl mx-auto text-base md:text-lg">
-            Le client vous cherche sur Google, tombe sur votre fiche, puis visite votre site.
-            Les deux doivent dire la même chose et lui donner envie d’appeler.
+            Couvreur, plombier, électricien, paysagiste ou entrepreneur en rénovation : votre client
+            vous cherche sur Google, tombe sur votre fiche, puis visite votre site. Les deux doivent
+            dire la même chose et lui donner envie d’appeler.
           </p>
         </motion.div>
 
-        <div className="relative grid md:grid-cols-2 gap-6 md:gap-0">
+        <div className="relative grid md:grid-cols-2 gap-6 md:gap-8 items-stretch">
           {MORCEAUX.map((m, i) => (
             <motion.div
               key={m.nom}
@@ -66,7 +68,7 @@ export default function OffrePrincipale() {
               whileInView={{ y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.6, delay: 0.1 + i * 0.12 }}
-              className={i === 0 ? 'md:pr-6 md:-mr-3 md:mt-10 relative z-10' : 'md:pl-6 md:-ml-3 relative'}
+              className="relative"
             >
               <Link
                 to={m.lien}

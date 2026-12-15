@@ -91,9 +91,9 @@ function breadcrumb(items: { name: string; url: string }[]): object {
 const routes: RouteMeta[] = [
   {
     path: '/',
-    title: 'Marketing construction Québec — plus de contrats | Propulsite',
+    title: 'Site web et fiche Google pour entrepreneurs en construction | Propulsite',
     description:
-      'On aide les entrepreneurs en construction du Québec à décrocher plus de contrats grâce au web : site, référencement Google, GEO et pub. Soumission gratuite.',
+      'Site web et fiche Google pour entrepreneurs en construction et rénovation au Québec : couvreurs, plombiers, électriciens, paysagistes. Soumission gratuite.',
     priority: '1.0',
     changefreq: 'monthly',
     lastmod: PAGES_LASTMOD,
@@ -210,13 +210,13 @@ const routes: RouteMeta[] = [
   })),
   {
     path: '/blog',
-    title: 'Blog marketing pour compagnies de construction | Propulsite',
+    title: 'Blogue : marketing web pour entrepreneurs en construction | Propulsite',
     description:
       'Conseils marketing numérique pour entrepreneurs en construction au Québec : SEO local, Google Ads, image de marque, réseaux sociaux et génération de leads.',
     jsonLd: [
       breadcrumb([
         { name: 'Accueil', url: `${SITE_URL}/` },
-        { name: 'Blog', url: `${SITE_URL}/blog` },
+        { name: 'Blogue', url: `${SITE_URL}/blog` },
       ]),
     ],
     priority: '0.8',
@@ -255,7 +255,7 @@ const routes: RouteMeta[] = [
         },
         breadcrumb([
           { name: 'Accueil', url: `${SITE_URL}/` },
-          { name: 'Blog', url: `${SITE_URL}/blog` },
+          { name: 'Blogue', url: `${SITE_URL}/blog` },
           { name: fullTitle, url: `${SITE_URL}/blog/${article.slug}` },
         ]),
       ],
@@ -329,9 +329,9 @@ const routes: RouteMeta[] = [
   })),
   {
     path: '/a-propos',
-    title: 'À Propos – Propulsite | Agence marketing construction Québec',
+    title: 'À propos : un gars de chantier qui fait des sites web | Propulsite',
     description:
-      'Découvrez l’histoire de Propulsite, agence fondée par William Sauriol, expert en marketing numérique pour les entrepreneurs en construction au Québec.',
+      'William Sauriol fait encore de la rénovation sur les chantiers. Il bâtit le site web et la fiche Google des entrepreneurs en construction du Québec.',
     jsonLd: [
       breadcrumb([
         { name: 'Accueil', url: `${SITE_URL}/` },

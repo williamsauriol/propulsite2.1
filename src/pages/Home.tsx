@@ -4,17 +4,17 @@ import { Link } from 'react-router-dom';
 import GeoTeaser from '../components/GeoTeaser';
 import ServicesScroll from '../components/ServicesScroll';
 import OffrePrincipale from '../components/OffrePrincipale';
-import SurLesChantiers from '../components/SurLesChantiers';
 import PourquoiNousChoisissent from '../components/PourquoiNousChoisissent';
 import CarteRelief from '../components/CarteRelief';
 import PretADecoller from '../components/PretADecoller';
+import VideoReseaux from '../components/VideoReseaux';
 import { ArrowRight, HardHat } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Home() {
   usePageMeta(
-    'Marketing construction Québec — plus de contrats | Propulsite',
-    'On aide les entrepreneurs en construction du Québec à décrocher plus de contrats grâce au web : site, référencement Google, GEO et pub. Soumission gratuite.'
+    'Site web et fiche Google pour entrepreneurs en construction | Propulsite',
+    'Site web et fiche Google pour entrepreneurs en construction et rénovation au Québec : couvreurs, plombiers, électriciens, paysagistes. Soumission gratuite.'
   );
 
 
@@ -53,9 +53,6 @@ export default function Home() {
 
       {/* L'offre principale : site web + fiche Google. */}
       <OffrePrincipale />
-
-      {/* Le vrai avantage : William est encore sur les chantiers. */}
-      <SurLesChantiers />
 
       {/* Les autres services, en option — defilement, logo colle a droite */}
       <ServicesScroll />
@@ -162,6 +159,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* La pub « Qui te trouve ? » — envoie vers Instagram et Facebook */}
+      <VideoReseaux />
 
       {/* Prêt à décoller — la console de lancement.
           Voir le composant : l'ancienne carte cachait l'offre et le bouton
