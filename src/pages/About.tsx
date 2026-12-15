@@ -39,6 +39,9 @@ export default function About() {
           </p>
         </motion.section>
 
+        {/* Encore sur les chantiers (déplacé de l'accueil, 14 déc. 2026). */}
+        <SurLesChantiers />
+
         {/* HISTOIRE */}
         <section className="mb-32">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -160,12 +163,6 @@ export default function About() {
           </div>
         </section>
 
-      </div>
-
-      {/* Encore sur les chantiers (déplacé de l'accueil, 14 déc. 2026). */}
-      <SurLesChantiers />
-
-      <div className="container mx-auto max-w-5xl">
         {/* CTA */}
         <motion.section
           initial={{ scale: 0.95 }}
