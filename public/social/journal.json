@@ -756,5 +756,75 @@
       "partages": 0,
       "vues": 23
     }
+  },
+  {
+    "slug": "site-cell-numero-cache",
+    "angle": "Site sur cellulaire : numéro caché",
+    "diapos": [
+      {
+        "titre": "Sur cell, ton numéro se cache. Le client part.",
+        "lignes": [],
+        "alt": "Diapo d'accroche : un seul grand titre centré, sans autre texte."
+      },
+      {
+        "titre": "Le haut de ton site, sur cellulaire",
+        "lignes": [
+          "« Bienvenue chez nous! Découvrez nos services. »",
+          "« Toiture et bardeaux dans les Laurentides. Appelle-nous. »"
+        ],
+        "alt": "Diapo avant-après : un titre, puis une phrase d'accueil vague et sa version claire qui dit le métier et la région."
+      },
+      {
+        "titre": "Ton numéro de téléphone",
+        "lignes": [
+          "Caché tout en bas, sous « Nous joindre ».",
+          "En haut de chaque page. Un toucher du pouce, et ça sonne."
+        ],
+        "alt": "Diapo avant-après : un titre, puis l'emplacement du numéro, d'abord caché en bas de page, puis en haut de chaque page."
+      },
+      {
+        "titre": "Ton formulaire de soumission",
+        "lignes": [
+          "Neuf cases à remplir, dont le budget.",
+          "Trois cases : nom, téléphone, travaux."
+        ],
+        "alt": "Diapo avant-après : un titre, puis un formulaire de neuf cases et sa version courte de trois cases."
+      },
+      {
+        "titre": "La règle à retenir",
+        "lignes": [
+          "Ce soir, ouvre ton site sur ton cell, comme un client.",
+          "En 3 secondes, il doit voir quoi, où, et ton numéro.",
+          "Si toi tu dois chercher, ton client aussi. Puis il part."
+        ],
+        "alt": "Diapo de rappel : un titre court et trois lignes qui résument la règle."
+      }
+    ],
+    "photo": "plywood sheets",
+    "legende": "Site web d'entrepreneur sur cellulaire : ton numéro, ton métier et ton formulaire doivent se voir tout de suite. Ton client te cherche souvent sur son cell, entre deux choses. S'il doit fouiller pour savoir comment t'appeler, il retourne sur Google et appelle le suivant. Ce soir, ouvre ton site sur ton téléphone et regarde juste le haut de la page. Ton numéro, il est où sur ton site?",
+    "hashtags": [
+      "#construction",
+      "#quebec",
+      "#siteweb"
+    ],
+    "date": "2026-12-16",
+    "format": "avant-apres",
+    "images": [
+      "2026-12-16-site-cell-numero-cache-1.png",
+      "2026-12-16-site-cell-numero-cache-2.png",
+      "2026-12-16-site-cell-numero-cache-3.png",
+      "2026-12-16-site-cell-numero-cache-4.png",
+      "2026-12-16-site-cell-numero-cache-5.png"
+    ],
+    "videos": [
+      "2026-12-16-site-cell-numero-cache-1.mp4",
+      "2026-12-16-site-cell-numero-cache-2.mp4",
+      "2026-12-16-site-cell-numero-cache-3.mp4",
+      "2026-12-16-site-cell-numero-cache-4.mp4",
+      "2026-12-16-site-cell-numero-cache-5.mp4"
+    ],
+    "publie": false,
+    "fond": "5/5 — Pexels « plywood sheets » — Yaroslav Shuraev",
+    "jugement": "écrite d’avance, relue avec William"
   }
 ]
