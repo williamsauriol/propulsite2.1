@@ -331,7 +331,7 @@
     "urlInstagram": "https://www.instagram.com/p/Ddo4CYHHeVp/",
     "idInstagram": "17969884563152136",
     "mesures": {
-      "quand": "2026-12-16",
+      "quand": "2026-12-23",
       "likes": 3,
       "commentaires": 0,
       "portee": 15,
@@ -579,7 +579,7 @@
     "facebookId": "1277763615427534_122140913679467492",
     "publieFacebookLe": "2026-11-25T22:12:38.640Z",
     "mesures": {
-      "quand": "2026-12-16",
+      "quand": "2026-12-23",
       "likes": 1,
       "commentaires": 0,
       "portee": 15,
@@ -664,7 +664,7 @@
     "urlInstagram": "https://www.instagram.com/p/DgwPwpPgg3Q/",
     "idInstagram": "18183097453444524",
     "mesures": {
-      "quand": "2026-12-16",
+      "quand": "2026-12-23",
       "likes": 2,
       "commentaires": 0,
       "portee": 12,
@@ -748,13 +748,13 @@
     "facebookId": "1277763615427534_122144909115467492",
     "publieFacebookLe": "2026-12-09T23:48:25.422Z",
     "mesures": {
-      "quand": "2026-12-16",
+      "quand": "2026-12-23",
       "likes": 1,
       "commentaires": 0,
-      "portee": 12,
+      "portee": 13,
       "sauvegardes": 0,
       "partages": 0,
-      "vues": 33
+      "vues": 36
     }
   },
   {
@@ -832,13 +832,13 @@
     "facebookId": "1277763615427534_122147042019467492",
     "publieFacebookLe": "2026-12-16T21:34:16.613Z",
     "mesures": {
-      "quand": "2026-12-16",
-      "likes": 0,
+      "quand": "2026-12-23",
+      "likes": 1,
       "commentaires": 0,
-      "portee": 0,
+      "portee": 9,
       "sauvegardes": 0,
       "partages": 0,
-      "vues": 0
+      "vues": 26
     }
   },
   {
@@ -908,8 +908,22 @@
       "2026-12-23-categorie-fiche-vague-4.mp4",
       "2026-12-23-categorie-fiche-vague-5.mp4"
     ],
-    "publie": false,
+    "publie": true,
     "fond": "5/5 — Pexels « roof shingles » — Usame Dzinovic",
-    "jugement": "écrite d’avance, relue avec William"
+    "jugement": "écrite d’avance, relue avec William",
+    "publieLe": "2026-12-23T19:45:09.376Z",
+    "urlInstagram": "https://www.instagram.com/p/DhTaKZ-me1P/",
+    "idInstagram": "18135633523694344",
+    "facebookId": "1277763615427534_122149053021467492",
+    "publieFacebookLe": "2026-12-23T19:45:21.465Z",
+    "mesures": {
+      "quand": "2026-12-23",
+      "likes": 0,
+      "commentaires": 0,
+      "portee": 0,
+      "sauvegardes": 0,
+      "partages": 0,
+      "vues": 0
+    }
   }
 ]
