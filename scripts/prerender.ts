@@ -26,6 +26,7 @@ import { SECTEURS } from '../src/constants/secteursData';
 import { FAQ as GEO_FAQ } from '../src/constants/geoData';
 import { QUESTIONS } from '../src/constants/questionsData';
 import { AppContent } from '../src/App';
+import { POSTS_PUBLIES } from '../src/pages/Conseils';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '../dist');
@@ -222,6 +223,32 @@ const routes: RouteMeta[] = [
     priority: '0.8',
     changefreq: 'weekly',
     lastmod: PAGES_LASTMOD,
+  },
+  {
+    path: '/conseils',
+    title: 'Conseils Google et réseaux pour entrepreneurs en construction | Propulsite',
+    description:
+      'Chaque semaine, un conseil gratuit pour les entrepreneurs en construction du Québec : fiche Google, avis, photos, site web sur cellulaire. Tous nos posts.',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Conseils Propulsite pour entrepreneurs en construction',
+        itemListElement: POSTS_PUBLIES.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.diapos[0].titre,
+          url: `${SITE_URL}/conseils#${p.slug}`,
+        })),
+      },
+      breadcrumb([
+        { name: 'Accueil', url: `${SITE_URL}/` },
+        { name: 'Conseils', url: `${SITE_URL}/conseils` },
+      ]),
+    ],
+    priority: '0.7',
+    changefreq: 'weekly',
+    lastmod: POSTS_PUBLIES[0]?.date ?? PAGES_LASTMOD,
   },
   ...PAIN_POINTS_ARTICLES.map((article) => {
     const fullTitle = `${article.titlePart1}${article.titleHighlight}${article.titlePart3 || ''}`;

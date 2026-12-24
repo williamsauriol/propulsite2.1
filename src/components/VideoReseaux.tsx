@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Facebook, Instagram } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Facebook, Instagram } from 'lucide-react';
+import { INSTAGRAM, FACEBOOK } from '../constants/reseaux';
 
 /**
  * VideoReseaux — la pub « Qui te trouve ? » et deux boutons vers nos réseaux.
@@ -13,9 +15,6 @@ import { Facebook, Instagram } from 'lucide-react';
  * Le texte de la vidéo est aussi écrit en sr-only : un lecteur d'écran et un
  * robot qui n'exécute pas le JavaScript lisent la même histoire.
  */
-
-const INSTAGRAM = 'https://www.instagram.com/propulsite_/';
-const FACEBOOK = 'https://www.facebook.com/1277763615427534';
 
 export default function VideoReseaux() {
   const video = useRef<HTMLVideoElement>(null);
@@ -104,6 +103,12 @@ export default function VideoReseaux() {
               <Facebook className="w-5 h-5" /> Facebook
             </a>
           </div>
+          <Link
+            to="/conseils"
+            className="inline-flex items-center gap-2 mt-6 text-white/80 font-bold hover:text-accent-blue transition-colors"
+          >
+            Voir tous nos conseils <ArrowRight className="w-4 h-4" />
+          </Link>
         </motion.div>
       </div>
     </section>

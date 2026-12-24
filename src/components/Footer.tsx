@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram } from 'lucide-react';
 import { SECTEURS } from '../constants/secteursData';
+import { INSTAGRAM, FACEBOOK } from '../constants/reseaux';
 
 export default function Footer() {
     return (
@@ -72,6 +73,7 @@ export default function Footer() {
                             <li><Link to="/services" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Nos services</Link></li>
                             <li><Link to="/geo" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Le GEO</Link></li>
                             <li><Link to="/blog" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Blogue</Link></li>
+                            <li><Link to="/conseils" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Conseils</Link></li>
                             <li><Link to="/questions" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Questions fréquentes</Link></li>
                             <li><Link to="/a-propos" className="text-white/60 hover:text-accent-blue transition-colors text-sm">À propos</Link></li>
                             <li><Link to="/contact" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Nous joindre</Link></li>
@@ -94,7 +96,7 @@ export default function Footer() {
 
                             {/* Facebook Iso */}
                             <a
-                                href="https://www.facebook.com/1277763615427534"
+                                href={FACEBOOK}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="relative group w-14 h-14 flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:translate-x-2"
@@ -116,7 +118,7 @@ export default function Footer() {
 
                             {/* Instagram Iso */}
                             <a
-                                href="https://www.instagram.com/propulsite_/"
+                                href={INSTAGRAM}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="relative group w-14 h-14 flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:translate-x-2"
