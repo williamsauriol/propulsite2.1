@@ -49,31 +49,31 @@ export default function Navbar() {
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className="fixed top-0 left-0 right-0 z-50 bg-[#050a15]/80 backdrop-blur-md border-b border-white/5"
     >
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="w-full px-4 md:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-6">
 
         {/* Logo (Left) */}
         <div className="flex-1 flex justify-start">
-          <Link to="/" className="flex items-center group gap-3">
+          <Link to="/" className="flex items-center group gap-2 shrink-0">
             <img
               src="/images/logo-fuser-sans-backk.png"
               alt="Propulsite Accueil"
               width={450}
               height={450}
-              className="h-10 md:h-12 object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-transform group-hover:scale-105"
+              className="h-8 md:h-9 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-transform group-hover:scale-105"
             />
-            <span className="text-xl md:text-2xl font-black tracking-widest text-white transition-colors group-hover:text-accent-blue">
+            <span className="text-base md:text-lg font-black tracking-[0.18em] text-white transition-colors group-hover:text-accent-blue">
               PROPULSITE
             </span>
           </Link>
         </div>
 
         {/* Links (Centered — desktop only) */}
-        <nav className="hidden md:flex flex-1 justify-center items-center gap-8">
+        <nav className="hidden lg:flex justify-center items-center gap-6 xl:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              className={`text-sm font-medium tracking-widest uppercase transition-colors hover:text-accent-blue ${
+              className={`whitespace-nowrap text-xs font-medium tracking-[0.18em] uppercase transition-colors hover:text-accent-blue ${
                 location.pathname === link.path ? 'text-accent-blue' : 'text-white/70'
               }`}
             >
@@ -87,7 +87,7 @@ export default function Navbar() {
           {/* CTA button — desktop */}
           <Link
             to="/funnel"
-            className="px-8 py-3 bg-accent-blue rounded-[50px] text-[#050a15] font-bold hover:bg-white transition-colors text-sm md:text-base hidden md:block shadow-[0_0_15px_rgba(0,210,255,0.6)] hover:shadow-[0_0_25px_rgba(255,255,255,0.8)]"
+            className="whitespace-nowrap px-5 py-2 bg-accent-blue rounded-[50px] text-[#050a15] font-bold hover:bg-white transition-colors text-xs tracking-wider hidden lg:block shadow-[0_0_15px_rgba(0,210,255,0.6)] hover:shadow-[0_0_25px_rgba(255,255,255,0.8)]"
           >
             SOUMISSION GRATUITE
           </Link>
@@ -96,7 +96,7 @@ export default function Navbar() {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="md:hidden relative z-[60] flex flex-col justify-center items-center w-10 h-10 gap-[6px]"
+            className="lg:hidden relative z-[60] flex flex-col justify-center items-center w-10 h-10 gap-[6px]"
           >
             <span
               className={`block h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${
@@ -122,7 +122,7 @@ export default function Navbar() {
         initial={false}
         animate={menuOpen ? { opacity: 1, y: 0, pointerEvents: 'auto' as const } : { opacity: 0, y: -12, pointerEvents: 'none' as const }}
         transition={{ duration: 0.28, ease: 'easeInOut' }}
-        className="md:hidden absolute top-full left-0 right-0 bg-[#050a15]/98 backdrop-blur-xl border-b border-white/10"
+        className="lg:hidden absolute top-full left-0 right-0 bg-[#050a15]/98 backdrop-blur-xl border-b border-white/10"
       >
         <nav className="container mx-auto px-6 py-6 flex flex-col gap-1">
           {navLinks.map((link, i) => (
