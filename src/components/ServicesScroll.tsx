@@ -50,7 +50,6 @@ const COURT: Record<string, string> = {
   'domination-google': 'Domination Google',
   'publicite-facebook': 'Pub Facebook',
   'gestion-medias-sociaux': 'Médias sociaux',
-  'chatbot-ia': 'Chatbot IA',
 };
 
 function Pastille({

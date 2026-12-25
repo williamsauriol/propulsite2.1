@@ -388,37 +388,6 @@ export const SERVICES: Service[] = [
         a: "La gestion de médias sociaux, c'est organique : on s'occupe de vos publications, de votre image et de votre communauté pour bâtir la confiance sur le long terme, sans payer pour la diffusion. La publicité Facebook (un service à part) est payante et vise des résultats rapides en plaçant vos annonces devant de nouveaux clients ciblés. L'idéal : une page bien gérée qui inspire confiance, soutenue par des pubs quand vous voulez accélérer."
       }
     ]
-  },
-  {
-    slug: 'chatbot-ia',
-    h1: 'Chatbot IA pour entrepreneurs en construction',
-    metaDescription: "Chatbot IA pour entrepreneurs en construction : il répond aux questions et qualifie les demandes 24 h sur 24, même quand vous êtes sur un toit.",
-    title: 'Chatbot IA',
-    icon: <MessageSquare className="w-8 h-8" />,
-    color: '#8b5cf6', // Violet
-    shortDesc: 'Un assistant virtuel intelligent disponible 24/7 pour engager vos clients.',
-    fullDesc: "Un Chatbot IA transforme la façon dont vous interagissez avec vos clients. **Fini les opportunités perdues** en dehors des heures d'ouverture. Notre agent conversationnel **répond instantanément** aux questions fréquentes, **qualifie vos prospects** et redirige les demandes complexes vers la bonne personne.",
-    features: [
-      'Réponses instantanées 24/7',
-      'Qualification de prospects automatisée',
-      'Capture de coordonnées (Lead Gen)',
-      'Personnalisation selon votre marque',
-      'Support conversationnel fluide'
-    ],
-    faq: [
-      {
-        q: 'Comment un chatbot IA aide-t-il une entreprise de construction ?',
-        a: "Il répond instantanément aux visiteurs de votre site, le soir et la fin de semaine inclus — exactement quand les propriétaires magasinent leur entrepreneur. Il capte les demandes de soumission que vous auriez manquées pendant que vous êtes sur le chantier."
-      },
-      {
-        q: "Est-ce compliqué à installer sur mon site ?",
-        a: "Non, on s'occupe de tout : configuration, intégration à votre site web, personnalisation des réponses selon vos services et votre territoire. Le chatbot est entraîné avec les questions réelles de vos clients avant la mise en ligne."
-      },
-      {
-        q: 'Le chatbot peut-il qualifier mes prospects ?',
-        a: "Oui, c'est sa force principale : il pose les bonnes questions (type de projet, secteur, échéancier), recueille les coordonnées et vous transmet un lead déjà qualifié. Les demandes complexes sont redirigées vers vous automatiquement."
-      }
-    ]
   }
 ];
 

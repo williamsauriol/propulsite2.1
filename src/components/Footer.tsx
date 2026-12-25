@@ -50,7 +50,6 @@ export default function Footer() {
                             <li><Link to="/services/domination-google" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Domination Google</Link></li>
                             <li><Link to="/services/publicite-facebook" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Publicité Facebook</Link></li>
                             <li><Link to="/services/gestion-medias-sociaux" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Médias sociaux</Link></li>
-                            <li><Link to="/services/chatbot-ia" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Chatbot IA</Link></li>
                         </ul>
                     </div>
 

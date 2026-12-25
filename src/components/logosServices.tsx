@@ -117,20 +117,6 @@ export function LogoMediasSociaux(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Chatbot IA — la bulle de conversation, avec un robot dedans. */
-export function LogoChatbotIa(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...commun} {...props}>
-      <path d="M32 8v5" strokeWidth="1.6" />
-      <circle cx="32" cy="6" r="2.6" fill="currentColor" stroke="none" />
-      <path d="M13 13h38a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26.5L15 56v-11h-2a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6Z" fill="currentColor" fillOpacity="0.14" />
-      <circle cx="24" cy="27" r="3" fill="currentColor" stroke="none" />
-      <circle cx="40" cy="27" r="3" fill="currentColor" stroke="none" />
-      <path d="M24.5 36c2 2.2 4.6 3.3 7.5 3.3s5.5-1.1 7.5-3.3" strokeWidth="1.7" />
-    </svg>
-  );
-}
-
 /** Le logo d'un service, par son slug. */
 export const LOGOS_SERVICES: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   'conception-site-web': LogoSiteWeb,
@@ -138,5 +124,4 @@ export const LOGOS_SERVICES: Record<string, React.ComponentType<React.SVGProps<S
   'domination-google': LogoDominationGoogle,
   'publicite-facebook': LogoPubliciteFacebook,
   'gestion-medias-sociaux': LogoMediasSociaux,
-  'chatbot-ia': LogoChatbotIa,
 };

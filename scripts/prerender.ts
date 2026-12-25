@@ -156,7 +156,7 @@ const routes: RouteMeta[] = [
     path: '/services',
     title: 'Services marketing construction — plus de contrats | Propulsite',
     description:
-      'Site web, Google, GEO, pub, réseaux sociaux, chatbot : nos services pour aider les entrepreneurs en construction du Québec à décrocher plus de contrats.',
+      'Site web, fiche Google, GEO, pub et réseaux sociaux : nos services pour aider les entrepreneurs en construction du Québec à décrocher plus de contrats.',
     jsonLd: [
       breadcrumb([
         { name: 'Accueil', url: `${SITE_URL}/` },

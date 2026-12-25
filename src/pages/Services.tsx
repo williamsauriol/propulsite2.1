@@ -17,7 +17,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
  *
  * Deuxieme changement : chaque carte montre ses trois premieres prestations.
  * L'ancienne version donnait une phrase et un lien, ce qui obligeait a ouvrir
- * six pages pour savoir ce que Propulsite fait vraiment. Le detail se lit
+ * cinq pages pour savoir ce que Propulsite fait vraiment. Le detail se lit
  * maintenant sur place, et le lien ne sert qu'a ceux qui veulent le fond.
  *
  * Comme sur l'accueil, les revelations n'animent que la position, jamais
@@ -51,7 +51,7 @@ function Reveal({
 export default function Services() {
   usePageMeta(
     'Services marketing construction — plus de contrats | Propulsite',
-    'Site web, Google, GEO, pub, réseaux sociaux, chatbot : nos services pour aider les entrepreneurs en construction du Québec à décrocher plus de contrats.',
+    'Site web, fiche Google, GEO, pub et réseaux sociaux : nos services pour aider les entrepreneurs en construction du Québec à décrocher plus de contrats.',
   );
 
   return (
@@ -72,7 +72,7 @@ export default function Services() {
           </p>
         </Reveal>
 
-        {/* ── Les six ───────────────────────────────────────────────────── */}
+        {/* ── Les cinq ──────────────────────────────────────────────────── */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {SERVICES.map((s, i) => {
             const Logo = LOGOS_SERVICES[s.slug];
