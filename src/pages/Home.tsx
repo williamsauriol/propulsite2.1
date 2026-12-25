@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import GeoTeaser from '../components/GeoTeaser';
-import GrilleServices from '../components/GrilleServices';
+import ServicesScroll from '../components/ServicesScroll';
 import OffrePrincipale from '../components/OffrePrincipale';
 import PourquoiNousChoisissent from '../components/PourquoiNousChoisissent';
 import CarteRelief from '../components/CarteRelief';
@@ -54,29 +54,8 @@ export default function Home() {
       {/* L'offre principale : site web + fiche Google. */}
       <OffrePrincipale />
 
-      {/* Tous les services, en cartes — la même grille que /services. */}
-      <section id="services" className="py-20 md:py-28 px-5 md:px-6 relative z-10">
-        <div className="container mx-auto max-w-6xl">
-          <motion.div
-            initial={{ y: 24 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center mb-12 md:mb-16"
-          >
-            <span className="inline-block text-accent-blue text-[11px] md:text-xs font-bold tracking-[3px] uppercase mb-5">
-              Cinq services · Un seul métier
-            </span>
-            <h2 className="text-[42px] md:text-7xl font-black mb-6 text-3d uppercase italic leading-[0.95]">
-              Nos services
-            </h2>
-            <p className="text-white/55 text-[15px] md:text-lg max-w-2xl mx-auto leading-relaxed">
-              Tout est pensé pour une seule chose : faire sonner le téléphone d'un entrepreneur en construction.
-            </p>
-          </motion.div>
-          <GrilleServices />
-        </div>
-      </section>
+      {/* Tous les services — défilement, pastilles qui glissent à gauche, logo collé à droite */}
+      <ServicesScroll />
 
       {/* La notification GEO vient APRES les options : une fois les
           services vus, on decouvre celui dont personne ne parle encore. */}
