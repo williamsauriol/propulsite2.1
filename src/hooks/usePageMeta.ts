@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { metaDesc } from '../lib/metaDesc';
 
 const SITE_URL = 'https://propulsite.ca';
 
@@ -38,9 +39,10 @@ export function usePageMeta(title: string, description?: string) {
     setMetaTag('name', 'twitter:title', title);
 
     if (description) {
-      setMetaTag('name', 'description', description);
-      setMetaTag('property', 'og:description', description);
-      setMetaTag('name', 'twitter:description', description);
+      const courte = metaDesc(description);
+      setMetaTag('name', 'description', courte);
+      setMetaTag('property', 'og:description', courte);
+      setMetaTag('name', 'twitter:description', courte);
     }
   }, [title, description, pathname]);
 }

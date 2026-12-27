@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CheckCircle2, ChevronLeft, HelpCircle } from 'lucide-react';
-import { QUESTIONS } from '../constants/questionsData';
+import { QUESTIONS, lienQuestion } from '../constants/questionsData';
 import LiquidGlassCard from '../components/LiquidGlassCard';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -27,6 +27,7 @@ export default function QuestionDetail() {
   );
 
   if (!question) return <Navigate to="/questions" replace />;
+  if (question.renvoi) return <Navigate to={question.renvoi} replace />;
 
   const liees = question.liees
     .map((s) => QUESTIONS.find((q) => q.slug === s))
@@ -123,7 +124,7 @@ export default function QuestionDetail() {
               {liees.map((q) => (
                 <Link
                   key={q.slug}
-                  to={`/questions/${q.slug}`}
+                  to={lienQuestion(q)}
                   className="block p-5 rounded-2xl border border-white/12 hover:border-accent-blue/40 transition-colors min-h-[48px]"
                 >
                   <span className="text-white/80 leading-snug text-sm">

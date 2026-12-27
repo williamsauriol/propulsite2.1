@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/questions/prix-site-web-entrepreneur-construction",
+      "destination": "/blog/prix-site-web-entrepreneur-construction",
+      "permanent": true
+    },
+    {
+      "source": "/questions/google-ads-vaut-la-peine-construction",
+      "destination": "/blog/google-ads-construction",
+      "permanent": true
+    },
+    {
+      "source": "/services/local-services-ads",
+      "destination": "/services/domination-google",
+      "permanent": true
+    },
+    {
+      "source": "/services/design-web-et-graphique",
+      "destination": "/services/conception-site-web",
+      "permanent": true
+    },
+    {
       "source": "/services/seo",
       "destination": "/services/domination-google",
       "permanent": true
@@ -19,12 +39,6 @@
       "source": "/exemples/atelier-nord/:chemin*",
       "destination": "/exemples/specimen-01/:chemin*",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

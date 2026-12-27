@@ -46,8 +46,8 @@ export default function Footer() {
                         <h4 className="text-sm font-bold tracking-widest uppercase text-white mb-6">Services</h4>
                         <ul className="space-y-4">
                             <li><Link to="/services/conception-site-web" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Conception de site web</Link></li>
-                            <li><Link to="/services/google-ads" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Google Ads</Link></li>
-                            <li><Link to="/services/domination-google" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Domination Google</Link></li>
+                            <li><Link to="/services/google-ads" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Publicité Google Ads</Link></li>
+                            <li><Link to="/services/domination-google" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Référencement Google</Link></li>
                             <li><Link to="/services/publicite-facebook" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Publicité Facebook</Link></li>
                             <li><Link to="/services/gestion-medias-sociaux" className="text-white/60 hover:text-accent-blue transition-colors text-sm">Médias sociaux</Link></li>
                         </ul>
@@ -154,7 +154,7 @@ export default function Footer() {
                                     to={`/secteurs/${secteur.slug}`}
                                     className="text-white/60 hover:text-accent-blue transition-colors text-sm"
                                 >
-                                    Marketing web pour entrepreneurs &mdash; {secteur.region}
+                                    Conception de site web &mdash; {secteur.region}
                                 </Link>
                                 <p className="text-white/55 text-xs mt-1 leading-relaxed max-w-3xl">
                                     {secteur.villes.join(' · ')}

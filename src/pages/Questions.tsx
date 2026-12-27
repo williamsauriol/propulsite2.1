@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { HelpCircle, ArrowRight } from 'lucide-react';
-import { QUESTIONS } from '../constants/questionsData';
+import { QUESTIONS, lienQuestion } from '../constants/questionsData';
 import LiquidGlassCard from '../components/LiquidGlassCard';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -17,7 +17,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 export default function Questions() {
   usePageMeta(
     'Vos questions sur le web en construction | Propulsite',
-    'Réponses directes aux questions que se posent les entrepreneurs en construction du Québec sur le web : prix d’un site, référencement, publicité, avis Google et IA.',
+    'Réponses directes aux questions des entrepreneurs en construction du Québec : prix d’un site web, délais du référencement, publicité, avis Google et IA.',
   );
 
   /* `relative z-10` est obligatoire ici, pas décoratif. RocketBackground est posé
@@ -60,7 +60,7 @@ export default function Questions() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
             >
-              <Link to={`/questions/${q.slug}`} className="block group">
+              <Link to={lienQuestion(q)} className="block group">
                 <LiquidGlassCard className="transition-colors group-hover:border-accent-blue/40">
                   <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent-blue mb-3">
                     {q.categorie}

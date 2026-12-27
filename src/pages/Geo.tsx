@@ -696,7 +696,7 @@ export default function Geo() {
 
           <Reveal delay={0.05}>
             <h1 className="text-[34px] md:text-6xl lg:text-7xl font-black text-white uppercase leading-[1.02] tracking-tight mb-7">
-              Vos clients ne cherchent plus.<br />
+              Vos clients ne cherchent plus.{' '}<br />
               <span className="text-accent-blue text-glow-blue italic">Ils demandent.</span>
             </h1>
           </Reveal>

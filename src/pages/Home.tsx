@@ -33,7 +33,7 @@ export default function Home() {
               <HardHat className="w-5 h-5" /> Spécialiste Marketing Construction
             </div>
             <h1 className="text-6xl md:text-8xl lg:text-9xl font-black leading-none mb-8 text-3xl-effect">
-              <span className="block text-white text-3d mb-2">PROPULSEZ VOTRE</span>
+              <span className="block text-white text-3d mb-2">PROPULSEZ VOTRE</span>{' '}
               <span className="block text-accent-blue text-glow-blue italic text-[0.62em] md:text-[0.66em]">ENTREPRISE DE CONSTRUCTION</span>
             </h1>
             <p className="text-xl md:text-2xl text-white/70 mb-10 max-w-2xl leading-relaxed">

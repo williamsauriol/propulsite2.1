@@ -49,11 +49,24 @@ export interface QuestionData {
   sections: QuestionSection[];
   /** Slugs des questions connexes, pour le maillage interne. */
   liees: string[];
+  /**
+   * L'article de blogue qui répond déjà à cette question. La question reste
+   * dans la liste, mais elle mène à l'article et n'a pas de page à elle : deux
+   * pages avec le même titre se nuisent dans Google. Ajouter aussi la
+   * redirection dans vercel.json.
+   */
+  renvoi?: string;
+}
+
+/** L'adresse où une question mène. */
+export function lienQuestion(q: QuestionData): string {
+  return q.renvoi ?? `/questions/${q.slug}`;
 }
 
 export const QUESTIONS: QuestionData[] = [
   {
     slug: 'prix-site-web-entrepreneur-construction',
+    renvoi: '/blog/prix-site-web-entrepreneur-construction',
     question:
       'Combien coûte un site web pour un entrepreneur en construction au Québec ?',
     metaTitle: 'Prix d’un site web d’entrepreneur au Québec',
@@ -61,41 +74,8 @@ export const QUESTIONS: QuestionData[] = [
       'Ce que coûte réellement un site web d’entrepreneur en construction au Québec : fourchettes du marché, ce qui fait monter la facture et ce qui ne sert à rien.',
     categorie: 'Budget',
     reponseCourte:
-      'Au Québec, un site web professionnel pour un entrepreneur en construction se situe généralement entre 2 500 $ et 8 000 $ pour un site vitrine sur mesure, et entre 8 000 $ et 20 000 $ si le site comprend un configurateur, un portfolio de chantiers ou des intégrations comptables. Les gabarits à 500 $ existent, mais ils ne génèrent presque jamais de soumissions.',
-    sections: [
-      {
-        titre: 'Ce que couvre chaque fourchette',
-        items: [
-          {
-            bold: '500 $ à 1 500 $ — ',
-            text: 'un gabarit acheté et rempli avec vos textes. Vous avez une adresse web. Vous n’avez pas de vendeur. Ce type de site est rarement structuré pour Google et presque jamais pour les moteurs de réponse IA.',
-          },
-          {
-            bold: '2 500 $ à 8 000 $ — ',
-            text: 'un site conçu pour votre métier : pages de services réelles, photos de vos chantiers, formulaire de soumission, structure pensée pour la recherche locale. C’est la zone où la plupart des entrepreneurs québécois obtiennent un retour mesurable.',
-          },
-          {
-            bold: '8 000 $ à 20 000 $ — ',
-            text: 'ajoutez un estimateur en ligne, un espace client, une galerie avant-après par projet, ou une intégration avec votre logiciel de gestion. Justifié quand le volume de soumissions à traiter devient un goulot.',
-          },
-        ],
-      },
-      {
-        titre: 'Ce qui fait monter la facture — et ce qui ne sert à rien',
-        paragraphes: [
-          'Trois choses font monter un devis honnêtement : le nombre de pages de services distinctes, la production de contenu (textes et photos professionnelles de vos chantiers), et les intégrations avec vos outils existants.',
-          'Trois choses font monter un devis sans rien vous rapporter : les animations décoratives lourdes qui ralentissent le chargement, un blogue que personne n’alimentera après le lancement, et une refonte visuelle complète alors que le vrai problème est que personne ne trouve le site.',
-          'Posez la question à l’envers. Un site à 5 000 $ qui vous amène deux contrats de rénovation par année s’est payé plusieurs fois. Un site à 900 $ que personne ne visite a coûté 900 $ pour rien.',
-        ],
-      },
-      {
-        titre: 'Le coût récurrent, que peu de gens mentionnent',
-        paragraphes: [
-          'Un site n’est pas un achat unique. Prévoyez l’hébergement et le nom de domaine (de 150 $ à 500 $ par année), et les mises à jour de sécurité si le site tourne sur WordPress.',
-          'Si vous voulez que le site apporte des demandes en continu, il faut aussi budgéter le référencement ou la publicité. Un site sans trafic est une brochure qu’on n’a distribuée à personne.',
-        ],
-      },
-    ],
+      'Au Québec, un site de base monté par un pigiste coûte environ 1 500 $ à 3 500 $. Un site d’agence, avec les textes et une page par service, coûte environ 3 500 $ à 8 000 $. Au-dessus, on parle de gros sites, rarement nécessaires pour un entrepreneur de moins de dix employés. Ce sont des ordres de grandeur du marché, pas nos tarifs.',
+    sections: [],
     liees: [
       'trouver-clients-en-ligne-construction',
       'site-web-ou-page-facebook',
@@ -216,6 +196,7 @@ export const QUESTIONS: QuestionData[] = [
   },
   {
     slug: 'google-ads-vaut-la-peine-construction',
+    renvoi: '/blog/google-ads-construction',
     question:
       'Est-ce que Google Ads vaut la peine pour un entrepreneur en construction ?',
     metaTitle: 'Google Ads vaut-il la peine en construction ?',
@@ -224,44 +205,7 @@ export const QUESTIONS: QuestionData[] = [
     categorie: 'Publicité',
     reponseCourte:
       'Google Ads est rentable pour un entrepreneur en construction quand la valeur moyenne d’un contrat dépasse quelques milliers de dollars, ce qui est presque toujours le cas. Un clic coûte généralement de 3 $ à 12 $ selon le métier et la région au Québec. Il faut souvent de 20 à 50 clics pour une demande de soumission, et quelques demandes pour un contrat. Faites le calcul avec vos chiffres avant de lancer.',
-    sections: [
-      {
-        titre: 'Le calcul à faire avant de dépenser un dollar',
-        paragraphes: [
-          'Prenez trois nombres : la valeur moyenne d’un de vos contrats, votre marge sur ce contrat, et la proportion de soumissions que vous décrochez.',
-          'Exemple. Un contrat moyen de 15 000 $, une marge de 25 % (3 750 $), et une soumission sur quatre acceptée. Il vous faut donc quatre demandes pour un contrat. À 8 $ le clic et 30 clics par demande, une demande coûte 240 $, et un contrat 960 $ en publicité — pour 3 750 $ de marge.',
-          'Ce calcul reste rentable même si vos coûts doublent. C’est la raison pour laquelle la publicité fonctionne en construction : la valeur d’un client absorbe un coût d’acquisition élevé.',
-        ],
-      },
-      {
-        titre: 'Les erreurs qui font brûler le budget',
-        items: [
-          {
-            bold: 'Aucun mot-clé négatif. ',
-            text: 'Sans exclusions, vous payez pour « emploi couvreur », « formation toiture » et « toiture pas cher ». C’est le premier poste de gaspillage, souvent le tiers du budget.',
-          },
-          {
-            bold: 'Envoyer les clics vers la page d’accueil. ',
-            text: 'Quelqu’un qui cherche « réparation de toiture » doit atterrir sur la page de réparation de toiture. Chaque clic de plus à faire perd des gens.',
-          },
-          {
-            bold: 'Aucun suivi des appels. ',
-            text: 'En construction, la majorité des demandes arrivent par téléphone. Sans suivi des appels, vous ne voyez qu’une partie des résultats et vous coupez souvent les campagnes qui fonctionnent.',
-          },
-          {
-            bold: 'Un rayon trop large. ',
-            text: 'Payer pour des clics à deux heures de route de votre secteur, pour des projets que vous refuserez de toute façon.',
-          },
-        ],
-      },
-      {
-        titre: 'Le budget minimum réaliste',
-        paragraphes: [
-          'En bas de 800 $ à 1 000 $ par mois, il est difficile d’accumuler assez de données pour ajuster une campagne au Québec. Vous obtenez des clics épars, pas un système.',
-          'Mieux vaut une seule campagne bien ciblée sur votre service le plus rentable, avec un vrai budget, que cinq campagnes affamées.',
-        ],
-      },
-    ],
+    sections: [],
     liees: [
       'trouver-clients-en-ligne-construction',
       'combien-de-temps-premier-sur-google',

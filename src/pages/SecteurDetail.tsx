@@ -96,6 +96,15 @@ export default function SecteurDetail() {
                   ))}
                 </ul>
               )}
+              {bloc.lien && (
+                <Link
+                  to={bloc.lien.to}
+                  className="inline-flex items-center gap-2 mt-6 text-accent-blue font-bold hover:underline underline-offset-4 min-h-[24px]"
+                >
+                  {bloc.lien.texte}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
               {/* La liste des villes appartient au bloc qui la nomme : la
                   répéter partout donnerait une page à mots-clés, pas une page
                   utile. */}

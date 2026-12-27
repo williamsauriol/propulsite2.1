@@ -453,22 +453,24 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
     slug: 'google-ads-construction',
     tag: 'Stratégie Avancée',
     datePublished: '2026-03-26',
+    dateModified: '2026-12-27',
     titlePart1: 'Google Ads pour entrepreneurs en construction : ',
     titleHighlight: 'ça vaut-il vraiment la peine',
     titlePart3: '?',
     metaTitle: 'Google Ads en construction : est-ce rentable ?',
-    intro: "Vous avez entendu parler de Google Ads mais vous ne savez pas si c'est fait pour votre business de construction ? Voici la vérité — chiffres à l'appui.",
+    metaDescription: "Google Ads vaut-il la peine pour un entrepreneur en construction ? Le calcul à faire avec vos chiffres, et les erreurs qui brûlent le budget.",
+    intro: "Vous avez entendu parler de Google Ads mais vous ne savez pas si c'est fait pour votre business de construction ? Voici le calcul à faire avant de dépenser un dollar.",
     blocks: [
       {
         title: "Pourquoi Google Ads est l'outil le plus puissant en construction",
         paragraphs: [
-          "Contrairement aux réseaux sociaux où vous interrompez des gens qui ne cherchent pas votre service, Google Ads vous place devant des personnes qui cherchent EXACTEMENT ce que vous faites — en ce moment précis. Quelqu'un tape 'entrepreneur général Saint-Eustache' ? Votre publicité apparaît en premier, avant tous vos concurrents.",
-          "Dans la construction, le coût moyen d'un projet tourne entre 15 000 $ et 150 000 $. Décrocher un seul contrat supplémentaire par mois via Google Ads peut rapporter 10x à 50x votre investissement publicitaire. C'est le médium avec le meilleur retour sur investissement pour les entreprises de construction."
+          "Contrairement aux réseaux sociaux où vous interrompez des gens qui ne cherchent pas votre service, Google Ads vous place devant des personnes qui cherchent EXACTEMENT ce que vous faites — en ce moment précis. Quelqu'un tape 'entrepreneur général Saint-Eustache' ? Votre publicité peut apparaître au-dessus des résultats normaux.",
+          "En construction, un seul contrat vaut souvent des milliers de dollars. C'est ce qui rend la publicité au clic possible : la valeur d'un client peut absorber ce qu'il a coûté à trouver. Encore faut-il faire le calcul avec vos propres chiffres."
         ],
         listItems: [
           { bold: 'Intention d\'achat maximale :', text: " Les gens cherchent activement un entrepreneur — ils sont prêts à signer." },
           { bold: 'Géociblage précis :', text: " Vous payez uniquement quand quelqu'un dans votre zone cherche vos services." },
-          { bold: 'Résultats immédiats :', text: " Contrairement au SEO qui prend des mois, Google Ads génère des appels dès le premier jour." }
+          { bold: 'Résultats immédiats :', text: " Contrairement au SEO qui prend des mois, vos annonces peuvent s'afficher dès que la campagne est approuvée." }
         ],
         solutionBox: {
           label: 'Comment Propulsite gère vos Google Ads',
@@ -487,24 +489,20 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
         listItems: [
           { bold: 'Mots-clés trop génériques :', text: " 'construction' attire des gens qui cherchent n'importe quoi — et vous coûte une fortune." },
           { bold: 'Pas de mots-clés négatifs :', text: " Sans liste d'exclusions, vous payez pour des clics hors-cible (emploi, DIY, etc.)." },
-          { bold: 'Page de destination inefficace :', text: " Envoyer les visiteurs sur votre page d'accueil plutôt qu'une page dédiée réduit vos conversions de 60%." },
+          { bold: 'Page de destination inefficace :', text: " Envoyer les visiteurs sur votre page d'accueil oblige les gens à chercher. Beaucoup repartent." },
           { bold: 'Pas de suivi des appels :', text: " Sans tracking, impossible de savoir quelles annonces génèrent de vrais contrats." }
         ]
       },
       {
-        title: "Les résultats réalistes à attendre avec une bonne campagne",
+        title: "Le calcul à faire avant de dépenser un dollar",
         paragraphs: [
-          "Voici ce que vous pouvez espérer avec une campagne Google Ads bien structurée pour une entreprise de construction au Québec, avec un budget mensuel de 800 $ à 2 000 $ :"
-        ],
-        listItems: [
-          { bold: '8 à 20 demandes de soumissions qualifiées par mois :', text: " Des leads qui cherchent exactement ce que vous offrez." },
-          { bold: 'Coût par lead entre 40 $ et 120 $ :', text: " Sur un contrat de 20 000 $, c'est un investissement négligeable." },
-          { bold: 'Retour sur investissement de 5x à 20x :', text: " Chaque dollar investi rapporte entre 5 $ et 20 $ en chiffre d'affaires." },
-          { bold: 'Résultats dès la première semaine :', text: " Les premiers appels arrivent souvent dans les 48 à 72 heures." }
+          "Prenez trois nombres : la valeur moyenne d'un de vos contrats, votre marge sur ce contrat, et la part des soumissions que vous décrochez.",
+          "Un exemple, à refaire avec vos chiffres. Un contrat de 15 000 $ avec une marge de 25 % laisse 3 750 $. Si vous décrochez une soumission sur quatre, il faut quatre demandes pour un contrat. À 8 $ le clic et 30 clics par demande, une demande coûte 240 $, et un contrat 960 $ de publicité.",
+          "Personne ne peut vous promettre ces chiffres d'avance. On commence avec un budget de test, on compte les demandes, puis on garde ou on arrête."
         ],
         solutionBox: {
           label: 'Conseil de pro',
-          text: "Combinez Google Ads (résultats immédiats) et SEO local (résultats durables) pour une stratégie complète. Les Ads génèrent des leads pendant que le SEO monte — et dans 6 mois, vous dominez Google sur les deux fronts."
+          text: "Combinez Google Ads (résultats immédiats) et SEO local (résultats durables) pour une stratégie complète. La publicité amène des demandes pendant que votre site monte tranquillement dans Google."
         }
       },
       {
@@ -522,8 +520,8 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
       }
     ],
     cta: {
-      title: "Prêt à décrocher plus de contrats dès cette semaine ?",
-      desc: "On lance votre campagne Google Ads conçue spécifiquement pour les entrepreneurs en construction. Les premiers appels arrivent en 48h.",
+      title: "On fait le calcul avec vos chiffres ?",
+      desc: "On regarde votre métier, votre territoire et vos marges. Si Google Ads n'est pas rentable pour vous, on vous le dit.",
       btnText: "Lancer mes Google Ads →",
       btnLink: "/funnel"
     }
@@ -667,12 +665,16 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
     slug: 'conception-site-web-construction',
     tag: 'Site web',
     datePublished: '2026-08-07',
-    titlePart1: 'Conception d’un ',
-    titleHighlight: 'site web pour entrepreneur en construction',
-    titlePart3: " : les éléments essentiels",
-    metaTitle: 'Site web pour entrepreneur en construction',
+    dateModified: '2026-12-27',
+    // Search Console, 28 jours au 25 déc. 2026 : cet article est 14e sur
+    // « conception site web construction » ; la page de service est 49e. Le
+    // mot « conception » manquait à son titre. C'est donc lui qu'on pousse.
+    titlePart1: 'Conception de ',
+    titleHighlight: 'site web pour entreprise de construction',
+    titlePart3: " : le guide",
+    metaTitle: 'Conception de site web construction : le guide',
     metaDescription:
-      "Ce qu'un site web d'entrepreneur en construction doit contenir pour transformer une recherche Google en appel — et les erreurs qui font fuir les clients.",
+      "Conception de site internet pour une entreprise de construction : les pages à prévoir selon votre métier, les étapes et les erreurs à éviter.",
     intro: "Un site web de construction n’est pas une carte d’affaires en ligne. C’est l’outil qui transforme une recherche Google en appel téléphonique. Voici ce qu’il doit absolument contenir pour décrocher des contrats au Québec — et les erreurs qui font fuir les clients avant même qu’ils vous appellent.",
     blocks: [
       {
@@ -695,6 +697,40 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
           label: 'Le test des cinq secondes',
           text: "Ouvrez votre site sur votre cellulaire et demandez-vous : en cinq secondes, est-ce qu’on voit ce que vous faites, où vous le faites, et comment vous joindre ? Si la réponse est non, c’est exactement là qu’il faut commencer."
         }
+      },
+      {
+        title: "Les pages à prévoir, selon votre métier",
+        paragraphs: [
+          "Un client ne cherche pas « entreprise de construction ». Il cherche « réparer une toiture qui coule » ou « refaire une salle de bain ». Il faut donc une page par travail que vous voulez vendre, pas une seule liste de services."
+        ],
+        listItems: [
+          { bold: 'Couvreur :', text: " réfection de toiture, réparation d’urgence, toit plat, déneigement de toiture." },
+          { bold: 'Plombier :', text: " urgence, chauffe-eau, salle de bain, drain et égout." },
+          { bold: 'Électricien :', text: " panneau électrique, borne de recharge, rénovation, urgence." },
+          { bold: 'Paysagiste :', text: " pavé uni, muret, terrassement, entretien." },
+          { bold: 'Rénovateur ou entrepreneur général :', text: " cuisine, salle de bain, sous-sol, agrandissement." }
+        ],
+        solutionBox: {
+          label: 'Par où commencer',
+          text: "Commencez par les deux ou trois travaux qui vous rapportent le plus. Mettez sur chaque page ce que vous faites, les villes où vous allez, trois à cinq photos de vos chantiers et votre numéro. Vous ajouterez les autres pages plus tard."
+        }
+      },
+      {
+        title: "La création du site, étape par étape",
+        listItems: [
+          { bold: '1. Choisir les travaux à vendre.', text: " C’est ce qui décide des pages du site." },
+          { bold: '2. Ramasser vos photos.', text: " Celles de votre téléphone font l’affaire si elles sont nettes et prises de jour." },
+          { bold: '3. Écrire les textes.', text: " Avec vos mots de chantier, pas du langage d’agence." },
+          { bold: '4. Monter les pages pour le cellulaire d’abord.', text: " L’ordinateur vient ensuite, pas l’inverse." },
+          { bold: '5. Mettre en ligne et avertir Google.', text: " On envoie la liste des pages à Google et on relie le site à votre fiche Google." }
+        ],
+        paragraphs: [
+          "Comptez de 2 à 4 semaines pour un site vitrine. Ce qui retarde le plus souvent, ce sont les photos : ramassez-les avant de commencer."
+        ],
+        internalLink: {
+          text: "Voir notre service de conception de site web pour la construction",
+          to: '/services/conception-site-web',
+        },
       },
       {
         title: "Le mobile n’est pas une option",
@@ -820,12 +856,13 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
     slug: 'prix-site-web-entrepreneur-construction',
     tag: 'Budget',
     datePublished: '2026-08-24',
+    dateModified: '2026-12-27',
     titlePart1: 'Combien coûte un ',
     titleHighlight: 'site web',
     titlePart3: " pour un entrepreneur en construction au Québec ?",
     intro: "Personne ne répond franchement à cette question. Voici les vraies fourchettes, ce qui fait monter la facture, et les cas où ça ne vaut pas la peine.",
     metaTitle: 'Prix d\u2019un site web pour entrepreneur en construction',
-    metaDescription: "Combien coûte vraiment un site web pour un entrepreneur en construction au Québec ? Fourchettes réelles, ce qui fait monter le prix, et quand ne pas en faire faire un.",
+    metaDescription: "Combien coûte vraiment un site web pour un entrepreneur en construction au Québec ? Les fourchettes, ce qui fait monter le prix et quand attendre.",
     blocks: [
       {
         title: 'Pourquoi personne ne vous donne de prix',
@@ -857,6 +894,13 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
           { bold: 'Les photos.', text: " De vraies photos de vos chantiers valent plus que n'importe quel gabarit. Si vous n'en avez pas, quelqu'un devra les prendre." },
           { bold: 'Le référencement de départ.', text: " Structure des pages, balises, données structurées, sitemap soumis à Google. Invisible sur la maquette, décisif sur le résultat." },
           { bold: 'Le suivi après la mise en ligne.', text: " Un site qu'on ne touche plus perd du terrain. Demandez ce qui est prévu après le lancement — beaucoup de soumissions s'arrêtent au jour un." }
+        ]
+      },
+      {
+        title: "Le coût qui revient chaque année",
+        paragraphs: [
+          "Un site n’est pas un achat unique. Prévoyez l’hébergement et le nom de domaine, et les mises à jour de sécurité si le site tourne sur WordPress. Demandez le montant par écrit avant de signer.",
+          "Si vous voulez que le site amène des demandes en continu, il faut aussi prévoir du référencement ou de la publicité. Un site sans visiteurs est une brochure qu’on n’a distribuée à personne."
         ]
       },
       {

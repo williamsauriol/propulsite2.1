@@ -62,6 +62,7 @@ export default function ServiceDetail() {
 
         <div className="grid lg:grid-cols-2 gap-16 items-start mb-24">
           <motion.div
+            className="min-w-0"
             initial={{ x: -50 }}
             animate={{ x: 0 }}
             transition={{ duration: 0.8 }}
@@ -80,7 +81,7 @@ export default function ServiceDetail() {
             {/* `h1` porte la formule complete — celle qui contient les mots
                 pour lesquels la page se classe reellement. `title` reste court
                 pour les cartes. Voir le commentaire dans services.tsx. */}
-            <h1 className="text-5xl md:text-7xl font-black mb-8 text-3d uppercase italic">
+            <h1 className="text-[32px] sm:text-5xl md:text-7xl font-black mb-8 text-3d uppercase italic">
               {service.h1 || service.title}
             </h1>
             <p className="text-xl text-white/70 leading-relaxed mb-8">
@@ -103,6 +104,7 @@ export default function ServiceDetail() {
           </motion.div>
 
           <motion.div
+            className="min-w-0"
             initial={{ x: 50 }}
             animate={{ x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -123,7 +125,11 @@ export default function ServiceDetail() {
 
         {/* Piliers du service (cartes + pop-up) */}
         {service.pillars && service.pillars.length > 0 && (
-          <ServicePillars pillars={service.pillars} />
+          <ServicePillars
+            pillars={service.pillars}
+            titre={service.pillarsTitre}
+            intro={service.pillarsIntro}
+          />
         )}
 
         {/* FAQ Section */}

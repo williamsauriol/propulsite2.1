@@ -55,6 +55,9 @@ export interface Service {
   color: string;
   faq: ServiceFaq[];
   pillars?: ServicePillar[];
+  /** Titre et phrase au-dessus des cartes. Propres à chaque service. */
+  pillarsTitre?: string;
+  pillarsIntro?: string;
 }
 
 export const SERVICES: Service[] = [
@@ -84,7 +87,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Mon site sera-t-il adapté aux téléphones mobiles ?',
-        a: "Absolument. Plus de 70 % des recherches pour trouver un entrepreneur se font sur mobile, alors chaque site qu'on conçoit est responsive : il s'affiche parfaitement sur téléphone, tablette et ordinateur, avec un temps de chargement optimisé."
+        a: "Absolument. Vos clients vous cherchent surtout sur leur téléphone, alors chaque site qu'on conçoit est responsive : il s'affiche parfaitement sur téléphone, tablette et ordinateur, avec un temps de chargement optimisé."
       },
       {
         q: 'Vais-je pouvoir modifier mon site moi-même ?',
@@ -103,8 +106,8 @@ export const SERVICES: Service[] = [
         a: "Les deux. La plupart des entrepreneurs en construction ont besoin d'un site vitrine : montrer les réalisations et récolter des demandes de soumission. Mais si vous vendez des matériaux, des plans ou des produits en ligne, on bâtit aussi le transactionnel — paiement, inventaire, livraison."
       },
       {
-        q: "Vous travaillez partout au Québec ou seulement sur la Rive-Nord ?",
-        a: "Partout au Québec. Notre bureau est à Saint-Eustache et une bonne partie de nos clients sont sur la Rive-Nord et à Laval, mais la conception d'un site web se fait très bien à distance. On travaille aussi avec des entrepreneurs de la Montérégie, de la région de Québec et du Saguenay."
+        q: "Travaillez-vous partout au Québec ou seulement sur la Rive-Nord ?",
+        a: "Partout au Québec. Notre bureau est à Saint-Eustache, mais la conception d'un site web se fait très bien à distance : un appel, vos photos par courriel, et on vous montre le site avant de le mettre en ligne."
       },
       {
         q: "J'ai déjà un site. Vaut-il mieux le refaire ou le réparer ?",
@@ -116,6 +119,8 @@ export const SERVICES: Service[] = [
     // corps de la page qui manquait : une intro, cinq puces et quatre questions
     // ne battent pas des pages concurrentes trois fois plus fouillees. Les
     // piliers sont le seul bloc de contenu long du gabarit ServiceDetail.
+    pillarsTitre: 'Ce qu’on soigne sur chaque site',
+    pillarsIntro: 'Trois choses décident si un visiteur appelle ou s’en va : la vitesse, les preuves et le formulaire.',
     pillars: [
       {
         title: 'Un site bâti pour le téléphone',
@@ -123,7 +128,7 @@ export const SERVICES: Service[] = [
         color: '#00d2ff',
         icon: <Zap className="w-7 h-7" />,
         paragraphs: [
-          "Plus de **70 %** des recherches pour trouver un entrepreneur se font **sur un téléphone**, souvent avec deux barres de réseau. Un site qui met **six secondes** à s'ouvrir, c'est un appel qui part chez le voisin.",
+          "Vos clients vous cherchent **sur leur téléphone**, souvent avec deux barres de réseau. Un site qui met **six secondes** à s'ouvrir, c'est un appel qui part chez le voisin.",
           "On bâtit léger : le **numéro cliquable** dès la première seconde, les photos compressées, aucune page au-dessus de **deux secondes** de chargement. Le reste, c'est du décor."
         ],
         articleSlug: 'site-mobile',
@@ -196,6 +201,8 @@ export const SERVICES: Service[] = [
     // Trois pages du site se partagent cette recherche (ce service, /blog et
     // l'article google-ads-construction). Les piliers donnent à celle-ci le
     // corps qui lui manquait ; l'article pointe maintenant vers elle.
+    pillarsTitre: 'Comment on gère votre publicité',
+    pillarsIntro: 'Choisir les bonnes recherches, bloquer les mauvaises et compter les demandes.',
     pillars: [
       {
         title: 'Devant ceux qui cherchent déjà',
@@ -279,6 +286,8 @@ export const SERVICES: Service[] = [
         a: "Google Ads est un service à part : c'est de la publicité au clic sur les recherches Google (résultat immédiat, vous payez chaque clic). Domination Google, c'est surtout vous faire trouver de façon durable — référencement naturel (SEO), fiche Google et GEO — plus les Local Services Ads qui se paient au lead. En clair : Google Ads pour des résultats rapides payants, Domination Google pour bâtir votre présence à long terme et être recommandé par l'IA."
       }
     ],
+    pillarsTitre: 'Les 3 leviers',
+    pillarsIntro: 'Trois forces qui se combinent pour vous rendre visible sur Google et dans les réponses des IA.',
     pillars: [
       {
         title: 'Référencement naturel (SEO)',

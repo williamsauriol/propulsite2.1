@@ -51,6 +51,7 @@ export interface SecteurData {
     titre: string;
     paragraphes?: string[];
     items?: { bold?: string; text: string }[];
+    lien?: { texte: string; to: string };
   }[];
 }
 
@@ -74,13 +75,19 @@ export const SECTEURS: SecteurData[] = [
     // Le service d'abord, la ville ensuite. « Site web entrepreneur
     // construction Saint-Eustache » rendait la page interchangeable avec la
     // fiche d'un entrepreneur du coin.
-    metaTitle: 'Agence web à Saint-Eustache et sur la Rive-Nord',
+    //
+    // Search Console, 3 mois au 25 déc. 2026 : la page est 14e à 16e sur
+    // « conception site internet rive-nord » et « creation site internet
+    // rive-nord », sans un clic. Ni « conception » ni « création » n'étaient
+    // sur la page. « Entrepreneur » reste hors du titre, pour la raison
+    // expliquée en haut du fichier.
+    metaTitle: 'Conception de site web Rive-Nord et Saint-Eustache',
     metaDescription:
-      "Propulsite est l'agence web des entrepreneurs en construction de la Rive-Nord : site web, fiche Google et publicité locale. Bureau à Saint-Eustache.",
-    titrePart1: "L'agence web des entrepreneurs de ",
-    titreHighlight: 'Saint-Eustache et la Rive-Nord',
+      "Création de site internet et fiche Google sur la Rive-Nord, pour les entreprises de construction. Agence web à Saint-Eustache. Soumission gratuite.",
+    titrePart1: 'Conception de site web sur la ',
+    titreHighlight: 'Rive-Nord, pour la construction',
     intro:
-      "Vous êtes entrepreneur en construction sur la Rive-Nord et vous voulez plus d'appels ? C'est ce qu'on fait : site web, fiche Google et publicité locale pour les entrepreneurs de Saint-Eustache, Deux-Montagnes, Boisbriand, Blainville, Mirabel et Laval.",
+      "Vous êtes entrepreneur en construction sur la Rive-Nord et vous voulez plus d'appels ? Propulsite est une agence web de Saint-Eustache. On s'occupe de la création de votre site internet, de votre fiche Google et de votre publicité locale, pour les entrepreneurs de Saint-Eustache, Deux-Montagnes, Boisbriand, Blainville, Mirabel et Laval.",
     contexte: {
       titre: 'Pourquoi le local change tout ici',
       paragraphes: [
@@ -110,6 +117,45 @@ export const SECTEURS: SecteurData[] = [
             text: " Google Ads et Local Services Ads, ciblés sur votre rayon réel de déplacement — pas sur toute la région métropolitaine.",
           },
         ],
+        lien: {
+          texte: 'Voir notre service de conception de site web',
+          to: '/services/conception-site-web',
+        },
+      },
+      {
+        titre: 'La création de votre site internet, étape par étape',
+        items: [
+          {
+            bold: 'On se parle.',
+            text: " On choisit les travaux que vous voulez vendre et les villes où vous voulez aller.",
+          },
+          {
+            bold: 'Vous envoyez vos photos.',
+            text: " Celles de votre téléphone font l'affaire. On écrit les textes à partir de ce que vous nous racontez.",
+          },
+          {
+            bold: 'On monte le site.',
+            text: " Pour le cellulaire d'abord. Comptez de 2 à 4 semaines selon le nombre de pages.",
+          },
+          {
+            bold: 'Vous l\'approuvez, puis on le met en ligne.',
+            text: " On envoie les pages à Google et on relie le site à votre fiche Google.",
+          },
+        ],
+        lien: {
+          texte: 'Lire le guide : ce que doit contenir le site d’un entrepreneur',
+          to: '/blog/conception-site-web-construction',
+        },
+      },
+      {
+        titre: 'Combien ça coûte',
+        paragraphes: [
+          "Le prix dépend du nombre de pages, des textes et des photos. On vous remet une soumission gratuite et écrite avant de commencer. Pour vous faire une idée du marché, on a écrit un article avec les fourchettes de prix au Québec.",
+        ],
+        lien: {
+          texte: "Lire : le prix d'un site web pour un entrepreneur",
+          to: '/blog/prix-site-web-entrepreneur-construction',
+        },
       },
       {
         titre: 'Les villes qu\'on couvre',

@@ -24,8 +24,9 @@ import { SERVICES, serviceTitle, serviceDescription } from '../src/constants/ser
 import { PAIN_POINTS_ARTICLES } from '../src/constants/painPointsData';
 import { SECTEURS } from '../src/constants/secteursData';
 import { FAQ as GEO_FAQ } from '../src/constants/geoData';
-import { QUESTIONS } from '../src/constants/questionsData';
+import { QUESTIONS, lienQuestion } from '../src/constants/questionsData';
 import { AppContent } from '../src/App';
+import { metaDesc } from '../src/lib/metaDesc';
 import { POSTS_PUBLIES } from '../src/pages/Conseils';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,8 @@ const SITE_URL = 'https://propulsite.ca';
 const OG_IMAGE = `${SITE_URL}/images/og-image.jpg`;
 // Date de dernière mise à jour des pages statiques (à ajuster lors de refontes majeures)
 const PAGES_LASTMOD = '2026-09-01';
+// Pages dont le texte a changé le 27 décembre 2026.
+const LASTMOD_DEC = '2026-12-27';
 const DEFAULT_ARTICLE_DATE = '2026-03-10';
 
 interface RouteMeta {
@@ -52,26 +55,6 @@ function esc(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-/**
- * Ramène un texte à la longueur utile d'une meta description.
- *
- * Google tronque autour de 160 caractères. Plutôt que de laisser passer des
- * introductions de 400 caractères coupées au milieu d'un mot dans les
- * résultats, on coupe nous-mêmes sur une frontière de mot. Le bot de blog
- * ajoute des articles sans surveillance : la troncature doit être
- * automatique, pas une correction manuelle article par article.
- */
-const DESC_MAX = 155;
-function metaDesc(texte: string): string {
-  const propre = texte.replace(/\s+/g, ' ').trim();
-  if (propre.length <= DESC_MAX) return propre;
-  const coupe = propre.slice(0, DESC_MAX - 1);
-  const espace = coupe.lastIndexOf(' ');
-  // Si le dernier espace est trop tôt (mot très long), on coupe au caractère.
-  const base = espace > DESC_MAX * 0.6 ? coupe.slice(0, espace) : coupe;
-  return `${base.replace(/[\s,;:.–—-]+$/, '')}…`;
 }
 
 function breadcrumb(items: { name: string; url: string }[]): object {
@@ -103,9 +86,9 @@ const routes: RouteMeta[] = [
     // Page vitrine. priority 0.9 comme /services : c'est la page sur laquelle
     // on veut que Google et les IA atterrissent en premier apres l'accueil.
     path: '/geo',
-    title: 'GEO : etre recommande par ChatGPT et l’IA de Google | Propulsite',
+    title: 'GEO : être recommandé par ChatGPT et l’IA de Google | Propulsite',
     description:
-      'Comment ChatGPT, Gemini et l’IA de Google choisissent l’entrepreneur qu’ils recommandent — et quoi faire pour être ce nom-là. Chiffres et sources.',
+      "Comment ChatGPT, Gemini et l'IA de Google choisissent l'entrepreneur qu'ils recommandent — et quoi faire pour être ce nom-là. Chiffres et sources.",
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -185,6 +168,7 @@ const routes: RouteMeta[] = [
         inLanguage: 'fr-CA',
         provider: {
           '@type': 'LocalBusiness',
+          '@id': `${SITE_URL}/#entreprise`,
           name: 'Propulsite',
           url: SITE_URL,
           telephone: '+15146496862',
@@ -207,7 +191,7 @@ const routes: RouteMeta[] = [
     ],
     priority: '0.8',
     changefreq: 'monthly',
-    lastmod: PAGES_LASTMOD,
+    lastmod: service.pillars ? LASTMOD_DEC : PAGES_LASTMOD,
   })),
   {
     path: '/blog',
@@ -288,7 +272,7 @@ const routes: RouteMeta[] = [
       ],
       priority: '0.7',
       changefreq: 'monthly',
-      lastmod: date,
+      lastmod: article.dateModified || date,
     };
   }),
   {
@@ -297,7 +281,7 @@ const routes: RouteMeta[] = [
     path: '/questions',
     title: 'Vos questions sur le web en construction | Propulsite',
     description:
-      'Reponses directes aux questions des entrepreneurs en construction du Quebec : prix d\u2019un site web, delais de referencement, publicite, avis Google et IA.',
+      'Réponses directes aux questions des entrepreneurs en construction du Québec : prix d’un site web, délais du référencement, publicité, avis Google et IA.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -306,7 +290,7 @@ const routes: RouteMeta[] = [
         mainEntity: QUESTIONS.map((q) => ({
           '@type': 'Question',
           name: q.question,
-          url: `${SITE_URL}/questions/${q.slug}`,
+          url: `${SITE_URL}${lienQuestion(q)}`,
           acceptedAnswer: { '@type': 'Answer', text: q.reponseCourte },
         })),
       },
@@ -317,12 +301,12 @@ const routes: RouteMeta[] = [
     ],
     priority: '0.8',
     changefreq: 'monthly',
-    lastmod: PAGES_LASTMOD,
+    lastmod: LASTMOD_DEC,
   },
   // Une page par question. Le type QAPage decrit exactement ce qu'est la page :
   // une question unique et sa reponse. C'est ce que les moteurs de reponse
   // lisent pour decider quel passage citer.
-  ...QUESTIONS.map((q) => ({
+  ...QUESTIONS.filter((q) => !q.renvoi).map((q) => ({
     path: `/questions/${q.slug}`,
     title: `${q.metaTitle} | Propulsite`,
     description: metaDesc(q.metaDescription),
@@ -371,9 +355,9 @@ const routes: RouteMeta[] = [
   },
   {
     path: '/contact',
-    title: 'Contactez-nous – Propulsite | Obtenir une soumission gratuite',
+    title: 'Nous joindre – Propulsite | Réponse en 24 h ouvrables',
     description:
-      'Contactez Propulsite pour obtenir une soumission gratuite. Nous aidons les entrepreneurs en construction à générer plus de leads grâce au marketing numérique.',
+      'Appelez au (514) 649-6862, écrivez-nous, ou laissez vos coordonnées. Réponse en 24 h ouvrables par William Sauriol, pas par un robot.',
     jsonLd: [
       breadcrumb([
         { name: 'Accueil', url: `${SITE_URL}/` },
@@ -435,7 +419,7 @@ const routes: RouteMeta[] = [
     ],
     priority: '0.8',
     changefreq: 'monthly',
-    lastmod: PAGES_LASTMOD,
+    lastmod: LASTMOD_DEC,
   })),
   {
     path: '/legal',
@@ -464,10 +448,46 @@ function renderAppHtml(routePath: string): string {
   }
 }
 
+/**
+ * Pages qui existent, mais que Google ne doit pas garder : la soumission et la
+ * page d'erreur. Elles sortent du sitemap et portent « noindex ».
+ *
+ * 404.html est ce que Vercel sert, avec un vrai code 404, quand rien d'autre ne
+ * correspond. Avant, vercel.json renvoyait l'accueil avec un code 200 pour
+ * n'importe quelle adresse : Google pouvait prendre les fautes de frappe pour
+ * des copies de l'accueil.
+ */
+const HORS_INDEX: { route: RouteMeta; fichier: string }[] = [
+  {
+    fichier: 'funnel/index.html',
+    route: {
+      path: '/funnel',
+      title: 'Votre soumission gratuite | Propulsite',
+      description: 'Quelques questions sur votre entreprise, et on vous rappelle avec une soumission gratuite.',
+      priority: '0', changefreq: 'yearly', lastmod: PAGES_LASTMOD,
+    },
+  },
+  {
+    fichier: '404.html',
+    route: {
+      path: '/404',
+      title: 'Page introuvable – Propulsite',
+      description: 'La page que vous cherchez n’existe pas. Retournez à l’accueil ou voyez nos services.',
+      priority: '0', changefreq: 'yearly', lastmod: PAGES_LASTMOD,
+    },
+  },
+];
+
+function sansIndex(html: string): string {
+  return html
+    .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '')
+    .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
+}
+
 function renderPage(template: string, route: RouteMeta): string {
   const url = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
   const title = esc(route.title);
-  const description = esc(route.description);
+  const description = esc(metaDesc(route.description));
 
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
@@ -557,6 +577,12 @@ function main() {
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
     count++;
+  }
+
+  for (const { route, fichier } of HORS_INDEX) {
+    const cible = path.join(DIST, fichier);
+    fs.mkdirSync(path.dirname(cible), { recursive: true });
+    fs.writeFileSync(cible, sansIndex(renderPage(template, route)), 'utf8');
   }
 
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), renderSitemap(), 'utf8');

@@ -11,8 +11,12 @@ export default function PainPointDetail() {
   const article = PAIN_POINTS_ARTICLES.find((a) => a.slug === slug);
 
   usePageMeta(
-    article ? `${article.titlePart1}${article.titleHighlight}${article.titlePart3 || ''} | Propulsite` : 'Article – Propulsite',
-    article ? article.intro : undefined
+    // Même règle que scripts/prerender.ts : metaTitle et metaDescription d'abord.
+    // Sans ça, le JavaScript remplaçait le titre court par le titre long.
+    article
+      ? `${article.metaTitle || `${article.titlePart1}${article.titleHighlight}${article.titlePart3 || ''}`} | Propulsite`
+      : 'Article – Propulsite',
+    article ? article.metaDescription || article.intro : undefined
   );
 
   if (!article) {
@@ -60,6 +64,16 @@ export default function PainPointDetail() {
               <>
                 {' '}· Publié le{' '}
                 {new Date(`${article.datePublished}T00:00:00`).toLocaleDateString('fr-CA', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </>
+            )}
+            {article.dateModified && (
+              <>
+                {' '}· Mis à jour le{' '}
+                {new Date(`${article.dateModified}T00:00:00`).toLocaleDateString('fr-CA', {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
