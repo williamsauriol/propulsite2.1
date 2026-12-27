@@ -73,7 +73,7 @@ export const SERVICES: Service[] = [
     features: [
       'Design responsive (mobile, tablette, desktop)',
       'Optimisation de la vitesse de chargement',
-      'Système de gestion de contenu (CMS) intuitif',
+      'Vos changements par courriel ou par texto : on s’en occupe',
       'Intégration de formulaires de soumission personnalisés',
       'Hébergement sécurisé et maintenance',
       'Galerie de réalisations : vos chantiers avant / après',
@@ -90,8 +90,8 @@ export const SERVICES: Service[] = [
         a: "Absolument. Vos clients vous cherchent surtout sur leur téléphone, alors chaque site qu'on conçoit est responsive : il s'affiche parfaitement sur téléphone, tablette et ordinateur, avec un temps de chargement optimisé."
       },
       {
-        q: 'Vais-je pouvoir modifier mon site moi-même ?',
-        a: "Oui. On intègre un système de gestion de contenu (CMS) intuitif et on vous montre comment ajouter vos photos de chantier, modifier vos textes ou publier une nouvelle réalisation — sans aucune connaissance technique."
+        q: 'Comment faire changer quelque chose sur mon site ?',
+        a: "Envoyez-nous un courriel ou un texto, et on fait le changement pour vous : une photo de chantier, un texte, un nouveau service. Vous n'avez aucun logiciel à apprendre."
       },
       {
         q: "Combien coûte un site web pour une entreprise de construction ?",
@@ -153,7 +153,7 @@ export const SERVICES: Service[] = [
         icon: <MessageSquare className="w-7 h-7" />,
         paragraphs: [
           "Un formulaire de **douze champs** ne remplit personne. On en garde **quatre**, dont une seule vraie question : décrivez votre projet. Le reste, vous le demanderez au téléphone.",
-          "La demande vous arrive **par courriel et par texto** en même temps. Un entrepreneur qui rappelle **dans l'heure** signe beaucoup plus souvent que celui qui rappelle le lendemain."
+          "La demande vous arrive **directement**, avec le nom, le numéro et le projet. Un entrepreneur qui rappelle **dans l'heure** signe beaucoup plus souvent que celui qui rappelle le lendemain."
         ],
         articleSlug: 'prix-site-web-entrepreneur-construction',
         articleLabel: "Lire l'article : combien coûte un site web"
