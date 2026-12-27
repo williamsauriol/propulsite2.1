@@ -2,8 +2,9 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CheckCircle2, ChevronLeft, HelpCircle } from 'lucide-react';
-import { QUESTIONS, lienQuestion } from '../constants/questionsData';
+import { QUESTIONS } from '../constants/questionsData';
 import LiquidGlassCard from '../components/LiquidGlassCard';
+import QuestionsLiees from '../components/QuestionsLiees';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 /**
@@ -28,10 +29,6 @@ export default function QuestionDetail() {
 
   if (!question) return <Navigate to="/questions" replace />;
   if (question.renvoi) return <Navigate to={question.renvoi} replace />;
-
-  const liees = question.liees
-    .map((s) => QUESTIONS.find((q) => q.slug === s))
-    .filter((q): q is (typeof QUESTIONS)[number] => Boolean(q));
 
   /* `relative z-10` est obligatoire ici, pas décoratif. RocketBackground est posé
      en `fixed inset-0 z-0` avec un fond OPAQUE. Un contenu laissé dans le flux
@@ -115,26 +112,7 @@ export default function QuestionDetail() {
           </motion.div>
         ))}
 
-        {liees.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-xl font-bold text-white mb-6">
-              Questions liées
-            </h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {liees.map((q) => (
-                <Link
-                  key={q.slug}
-                  to={lienQuestion(q)}
-                  className="block p-5 rounded-2xl border border-white/12 hover:border-accent-blue/40 transition-colors min-h-[48px]"
-                >
-                  <span className="text-white/80 leading-snug text-sm">
-                    {q.question}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        <QuestionsLiees slugs={question.liees} />
 
         <motion.div
           initial={{ y: 24 }}

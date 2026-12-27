@@ -428,3 +428,86 @@ export const QUESTIONS: QuestionData[] = [
     ],
   },
 ];
+
+/**
+ * Les questions à proposer au bas de chaque article et de chaque service.
+ * Un nouvel article ou service doit avoir sa ligne ici.
+ */
+export const QUESTIONS_PAR_PAGE: Record<string, string[]> = {
+  '/blog/pas-assez-contrats': [
+    'trouver-clients-en-ligne-construction',
+    'plus-avis-google-construction',
+  ],
+  '/blog/image-marque-datee': [
+    'choisir-agence-web-construction',
+    'site-web-ou-page-facebook',
+  ],
+  '/blog/invisible-google': [
+    'combien-de-temps-premier-sur-google',
+    'plus-avis-google-construction',
+  ],
+  '/blog/se-demarquer-concurrence': [
+    'plus-avis-google-construction',
+    'trouver-clients-en-ligne-construction',
+  ],
+  '/blog/reseaux-sociaux': [
+    'site-web-ou-page-facebook',
+    'trouver-clients-en-ligne-construction',
+  ],
+  '/blog/reputation-en-ligne': [
+    'plus-avis-google-construction',
+    'apparaitre-dans-chatgpt-entreprise',
+  ],
+  '/blog/site-mobile': [
+    'site-web-ou-page-facebook',
+    'choisir-agence-web-construction',
+  ],
+  '/blog/google-ads-construction': [
+    'combien-de-temps-premier-sur-google',
+    'trouver-clients-en-ligne-construction',
+  ],
+  '/blog/geo-chatgpt-construction': [
+    'apparaitre-dans-chatgpt-entreprise',
+    'combien-de-temps-premier-sur-google',
+  ],
+  '/blog/local-services-ads-construction': [
+    'plus-avis-google-construction',
+    'trouver-clients-en-ligne-construction',
+  ],
+  '/blog/conception-site-web-construction': [
+    'choisir-agence-web-construction',
+    'site-web-ou-page-facebook',
+  ],
+  '/blog/fiche-google-ou-site-web': [
+    'plus-avis-google-construction',
+    'site-web-ou-page-facebook',
+  ],
+  '/blog/prix-site-web-entrepreneur-construction': [
+    'choisir-agence-web-construction',
+    'site-web-ou-page-facebook',
+  ],
+  '/blog/agence-marketing-construction': [
+    'choisir-agence-web-construction',
+    'trouver-clients-en-ligne-construction',
+  ],
+  '/services/conception-site-web': [
+    'choisir-agence-web-construction',
+    'site-web-ou-page-facebook',
+  ],
+  '/services/google-ads': [
+    'trouver-clients-en-ligne-construction',
+    'combien-de-temps-premier-sur-google',
+  ],
+  '/services/domination-google': [
+    'combien-de-temps-premier-sur-google',
+    'apparaitre-dans-chatgpt-entreprise',
+  ],
+  '/services/publicite-facebook': [
+    'site-web-ou-page-facebook',
+    'trouver-clients-en-ligne-construction',
+  ],
+  '/services/gestion-medias-sociaux': [
+    'site-web-ou-page-facebook',
+    'plus-avis-google-construction',
+  ],
+};

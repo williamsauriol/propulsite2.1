@@ -3,6 +3,8 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { SERVICES, serviceTitle, serviceDescription } from '../constants/services';
 import LiquidGlassCard from '../components/LiquidGlassCard';
+import QuestionsLiees from '../components/QuestionsLiees';
+import { QUESTIONS_PAR_PAGE } from '../constants/questionsData';
 import ServicePillars from '../components/ServicePillars';
 import { highlight } from '../components/highlight';
 import { LOGOS_SERVICES } from '../components/logosServices';
@@ -149,6 +151,12 @@ export default function ServiceDetail() {
             </div>
           </div>
         )}
+
+        <QuestionsLiees
+          slugs={QUESTIONS_PAR_PAGE[`/services/${service.slug}`] ?? []}
+          titre="Pour aller plus loin"
+          className="mt-16 max-w-3xl"
+        />
 
         {/* Other Services Section */}
         <div className="mt-32">

@@ -4,6 +4,8 @@ import { motion } from 'motion/react';
 import { PAIN_POINTS_ARTICLES } from '../constants/painPointsData';
 import { ChevronLeft, CheckCircle2, AlertCircle } from 'lucide-react';
 import LiquidGlassCard from '../components/LiquidGlassCard';
+import QuestionsLiees from '../components/QuestionsLiees';
+import { QUESTIONS_PAR_PAGE } from '../constants/questionsData';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function PainPointDetail() {
@@ -150,6 +152,12 @@ export default function PainPointDetail() {
             </motion.div>
           ))}
         </div>
+
+        <QuestionsLiees
+          slugs={QUESTIONS_PAR_PAGE[`/blog/${article.slug}`] ?? []}
+          titre="Pour aller plus loin"
+          className="mb-20"
+        />
 
         {/* CTA SECTION */}
         <motion.div

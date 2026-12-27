@@ -194,7 +194,7 @@ export const PAIN_POINTS_ARTICLES: PainPointArticleData[] = [
         ]
       },
       {
-        title: "Ce que le SEO local change concrètement",
+        title: "Ce que le SEO local change",
         listItems: [
           { bold: "Apparaître dans le top 3 local :", text: " 75% des clics vont aux 3 premiers résultats" },
           { bold: "Leads gratuits et récurrents :", text: " Contrairement aux pubs, le SEO travaille 24/7 sans frais par clic" },
