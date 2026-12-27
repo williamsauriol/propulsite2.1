@@ -42,6 +42,8 @@ const JOURS_MAX = 6;
 interface Entree {
   date: string;
   images?: string[];
+  /** Un Reel : `images` ne contient alors que sa couverture. */
+  reel?: string;
   legende: string;
   diapos: { titre: string; alt?: string }[];
   facebookId?: string;
@@ -69,6 +71,28 @@ async function meta(chemin: string, corps?: Record<string, string>): Promise<any
   return data;
 }
 
+/** Un Reel : on ouvre l'envoi, on envoie le fichier du depot, on publie. */
+async function publierReel(page: string, fichier: string, message: string): Promise<string> {
+  const { video_id } = await meta(`${page}/video_reels`, { upload_phase: 'start' });
+  const octets = fs.readFileSync(path.join(path.dirname(JOURNAL), fichier));
+  const r = await fetch(`https://rupload.facebook.com/video-upload/${API.split('/').pop()}/${video_id}`, {
+    method: 'POST',
+    headers: { Authorization: `OAuth ${META_TOKEN}`, offset: '0', file_size: String(octets.length) },
+    body: octets,
+  });
+  const envoi: any = await r.json();
+  if (!r.ok || !envoi.success) {
+    throw new ErreurMeta(envoi.error?.message || envoi.debug_info?.message || `envoi refusé, ${r.status}`, envoi.error?.code);
+  }
+  await meta(`${page}/video_reels`, {
+    upload_phase: 'finish',
+    video_id,
+    video_state: 'PUBLISHED',
+    description: message,
+  });
+  return video_id;
+}
+
 async function main() {
   if (!META_TOKEN) {
     console.log('META_TOKEN absent : rien sur Facebook.');
@@ -88,6 +112,15 @@ async function main() {
   // Le jeton de Page repond a /me avec la Page elle-meme.
   const page = FB_PAGE_ID || (await meta('me?fields=id,name')).id;
 
+  const message = `${e.legende}\n\nPour en parler : propulsite.ca`;
+  if (e.reel) {
+    e.facebookId = await publierReel(page, e.reel, message);
+    e.publieFacebookLe = new Date().toISOString();
+    fs.writeFileSync(JOURNAL, JSON.stringify(journal, null, 2) + '\n', 'utf8');
+    console.log(`✅ Reel envoyé à Facebook — https://www.facebook.com/reel/${e.facebookId}`);
+    return;
+  }
+
   // 1. Chaque image est deposee sans etre publiee. Meta va la chercher a
   //    l'URL publique, comme pour Instagram.
   const ids: string[] = [];
@@ -104,7 +137,7 @@ async function main() {
 
   // 2. Une seule publication qui les rassemble, dans l'ordre du carrousel.
   const corps: Record<string, string> = {
-    message: `${e.legende}\n\nPour en parler : propulsite.ca`,
+    message,
   };
   ids.forEach((id, i) => {
     corps[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id });

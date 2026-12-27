@@ -1,0 +1,52 @@
+{
+  "format": "avant-apres",
+  "slug": "services-fiche-google-vides",
+  "angle": "Section Services de la fiche Google",
+  "diapos": [
+    {
+      "titre": "Ta fiche dit « Rénovation ». Le client devine.",
+      "lignes": [],
+      "alt": "Diapo d'accroche : un seul grand titre centré, sans autre texte."
+    },
+    {
+      "titre": "Ta liste de services sur Google",
+      "lignes": [
+        "« Rénovation », un seul mot, rien d'autre.",
+        "« Salle de bain », « Sous-sol », « Cuisine », un par un."
+      ],
+      "alt": "Diapo avant-après : un titre, puis une liste d'un seul mot vague et sa version avec chaque service écrit à part."
+    },
+    {
+      "titre": "La phrase sous chaque service",
+      "lignes": [
+        "« Travaux de qualité, prix compétitifs. »",
+        "« Sous-sol fini clé en main, permis de la ville inclus. »"
+      ],
+      "alt": "Diapo avant-après : un titre, puis une phrase creuse et sa version qui dit concrètement ce qui est fait."
+    },
+    {
+      "titre": "Ta zone desservie",
+      "lignes": [
+        "« Province de Québec », ou rien du tout.",
+        "Tes vraies villes : Saint-Jérôme, Mirabel, Blainville."
+      ],
+      "alt": "Diapo avant-après : un titre, puis une zone trop large et sa version qui nomme les villes vraiment desservies."
+    },
+    {
+      "titre": "À garder : tes services",
+      "lignes": [
+        "Le client tape « sous-sol », pas « rénovation ».",
+        "Écris chaque service avec les mots de tes clients.",
+        "Ça se fait dans « Modifier les services »."
+      ],
+      "alt": "Diapo de rappel : un titre court et trois lignes qui résument la règle."
+    }
+  ],
+  "photo": "drywall",
+  "legende": "Fiche Google pour entrepreneur en rénovation : remplis ta section Services. Beaucoup y mettent un seul mot, ou rien. Ton client, lui, tape « finition de sous-sol » ou « salle de bain ». Écris chaque service à part, avec une phrase simple, et nomme tes vraies villes dans ta zone desservie. Ça prend 15 minutes et c'est gratuit. Combien de services sont écrits sur ta fiche en ce moment?",
+  "hashtags": [
+    "#construction",
+    "#quebec",
+    "#fichegoogle"
+  ]
+}

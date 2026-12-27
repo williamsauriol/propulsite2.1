@@ -26,6 +26,8 @@ type Post = {
   date: string;
   diapos: Diapo[];
   images: string[];
+  /** Un Reel : `images` ne contient alors que sa couverture. */
+  reel?: string;
   legende: string;
   publie?: boolean;
   urlInstagram?: string;
@@ -92,6 +94,22 @@ function Carrousel({ post }: { post: Post }) {
         </>
       )}
     </div>
+  );
+}
+
+function Video({ post }: { post: Post }) {
+  return (
+    <video
+      src={`/social/${post.reel}`}
+      poster={`/social/${post.images[0]}`}
+      aria-label={post.diapos[0].alt}
+      width={1080}
+      height={1920}
+      controls
+      playsInline
+      preload="none"
+      className="w-full max-w-[340px] mx-auto h-auto block rounded-2xl border border-white/10 bg-black/40"
+    />
   );
 }
 
@@ -165,7 +183,7 @@ export default function Conseils() {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="grid md:grid-cols-[minmax(0,420px)_1fr] gap-8 md:gap-12 items-start scroll-mt-32"
               >
-                <Carrousel post={post} />
+                {post.reel ? <Video post={post} /> : <Carrousel post={post} />}
 
                 <div>
                   <time dateTime={post.date} className="text-accent-blue text-xs font-bold tracking-[2px] uppercase">
@@ -178,7 +196,7 @@ export default function Conseils() {
 
                   <details className="group mb-6 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4">
                     <summary className="cursor-pointer text-white font-bold text-sm list-none flex items-center justify-between">
-                      Lire le texte des diapos
+                      {post.reel ? 'Lire le texte de la vidéo' : 'Lire le texte des diapos'}
                       <ChevronRight className="w-4 h-4 transition-transform group-open:rotate-90" />
                     </summary>
                     <ol className="mt-4 space-y-4">

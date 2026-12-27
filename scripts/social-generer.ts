@@ -63,7 +63,13 @@ const JOURNAL = path.join(DOSSIER, 'journal.json');
  */
 const A_VENIR = path.join(DOSSIER, 'a-venir');
 
-interface PubliPrete extends Publication { format: Format }
+interface PubliPrete extends Publication {
+  format: Format;
+  /** Un Reel deja monte, dans public/social. Remplace les cinq diapos. */
+  reel?: string;
+  /** Son image de couverture, un JPEG 9:16 dans public/social. */
+  couverture?: string;
+}
 
 function lirePrete(jour: string): PubliPrete | null {
   const f = path.join(A_VENIR, `${jour}.json`);
@@ -169,6 +175,8 @@ interface EntreeJournal extends Publication {
   images: string[];
   /** Les memes diapos, immobiles, avec la musique. Voir social-sonoriser.ts. */
   videos?: string[];
+  /** Le fichier du Reel. `images` ne contient alors que sa couverture. */
+  reel?: string;
   publie: boolean;
   /** La matiere peinte par Gemini, ou la raison pour laquelle il n'y en a pas. */
   fond?: string;
@@ -473,6 +481,11 @@ function verifier(p: Publication, format: Format): string | null {
     if (!d.alt || d.alt.length < 10) return `diapo ${n} : texte alternatif absent ou trop court`;
   }
 
+  return verifierTexte(p);
+}
+
+/** Les regles de texte, les memes pour un carrousel et pour un Reel. */
+function verifierTexte(p: Publication): string | null {
   // Un pourcentage affiche doit venir de la liste sourcee. C'est le seul
   // garde-fou qu'on peut tenir en code contre une statistique inventee ; le
   // juge couvre le reste.
@@ -490,6 +503,14 @@ function verifier(p: Publication, format: Format): string | null {
   if (mots < 25 || mots > 110) return `legende de ${mots} mots, on vise 40 a 80`;
   if (!p.hashtags || p.hashtags.length < 1) return 'aucun hashtag';
   return null;
+}
+
+/** Un Reel : ses deux fichiers doivent etre dans le depot, et son texte en regle. */
+function verifierReel(p: PubliPrete): string | null {
+  for (const f of [p.reel, p.couverture]) {
+    if (!f || !fs.existsSync(path.join(DOSSIER, f))) return `fichier du Reel introuvable : ${f}`;
+  }
+  return verifierTexte(p);
 }
 
 /**
@@ -1217,6 +1238,12 @@ async function main() {
   if (iApercu > 0) {
     const pret = lirePrete(process.argv[iApercu + 1]);
     if (!pret) throw new Error(`aucun fichier ${process.argv[iApercu + 1]}.json dans ${A_VENIR}`);
+    if (pret.reel) {
+      const souci = verifierReel(pret);
+      if (souci) throw new Error(`Reel refusé : ${souci}`);
+      console.log(`Reel en règle : ${pret.reel}`);
+      return;
+    }
     const { format: f, ...p } = pret;
     const probleme = verifier(p, f);
     if (probleme) throw new Error(`publication refusée : ${probleme}`);
@@ -1239,6 +1266,22 @@ async function main() {
   }
 
   const pret = pretEnRetard(jour, journal);
+  if (pret?.reel) {
+    // La video est deja faite : rien a rendre, elle va droit au journal.
+    const souci = verifierReel(pret);
+    if (souci) throw new Error(`Reel refusé : ${souci}`);
+    const { couverture, ...reste } = pret;
+    journal.push({
+      ...reste,
+      date: jour,
+      images: [couverture as string],
+      publie: false,
+      jugement: 'écrite d’avance, relue avec William',
+    });
+    fs.writeFileSync(JOURNAL, JSON.stringify(journal, null, 2) + '\n', 'utf8');
+    console.log(`✅ Reel prêt, en attente de publication : ${pret.reel}`);
+    return;
+  }
   const format = pret ? pret.format : formatSuivant(journal);
   console.log(`Format de la semaine : ${FICHES[format].nom}`);
 

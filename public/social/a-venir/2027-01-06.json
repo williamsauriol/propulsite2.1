@@ -1,0 +1,33 @@
+{
+  "format": "avant-apres",
+  "slug": "reel-camion-site-web",
+  "angle": "Reel : le camion part, le site web reste",
+  "reel": "2027-01-06-reel-camion.mp4",
+  "couverture": "2027-01-06-reel-camion.jpg",
+  "diapos": [
+    {
+      "titre": "Toute la rue voit ton camion. Puis il part.",
+      "lignes": [],
+      "alt": "Un camion bleu dans une rue miniature sous la neige, avec les mots « Toute la rue voit ton camion »."
+    },
+    {
+      "titre": "Le voisin te cherche. Il trouve rien.",
+      "lignes": [],
+      "alt": "Le soir, une fenêtre s'allume et le voisin apparaît, puis la rue est vide."
+    },
+    {
+      "titre": "Ton site web, lui, reste.",
+      "lignes": [
+        "Et toi, on te trouve?"
+      ],
+      "alt": "Une maison bleue se construit au bord de la rue, puis le camion revient."
+    }
+  ],
+  "photo": "",
+  "legende": "Un site web pour entrepreneur en construction, ça sert surtout quand ton camion est parti. Le voisin a vu ton chantier. Le soir, il cherche ton nom sur Google. S'il trouve rien, il peut en appeler un autre. Fais le test : tape le nom de ton entreprise sur ton cell. Qu'est-ce qui sort en premier?",
+  "hashtags": [
+    "#construction",
+    "#quebec",
+    "#entrepreneur"
+  ]
+}

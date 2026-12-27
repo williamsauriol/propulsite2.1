@@ -1,48 +1,35 @@
 {
-  "format": "liste",
-  "slug": "plus-avis-lien-qr-anciens-clients",
-  "angle": "Avoir plus d'avis Google : lien direct, code QR, anciens clients",
+  "format": "avant-apres",
+  "slug": "reel-services-fiche-google",
+  "angle": "Reel : écrire chaque service sur sa fiche Google",
+  "reel": "2026-12-30-reel-services.mp4",
+  "couverture": "2026-12-30-reel-services.jpg",
   "diapos": [
     {
-      "titre": "Pas assez d'avis? 3 gestes pour en avoir plus.",
+      "titre": "Ta fiche dit « Rénovation ». Le client devine.",
       "lignes": [],
-      "alt": "Diapo d'accroche : un seul grand titre centré, sans autre texte."
+      "alt": "Un marteau au-dessus des mots « Ta fiche dit Rénovation », en lettres 3D blanches sur fond bleu nuit."
     },
     {
-      "titre": "Copie ton lien d'avis direct",
+      "titre": "Écris chaque service.",
       "lignes": [
-        "Sur ta fiche Google : « Demander des avis ». Copie le lien.",
-        "Le client clique et arrive direct sur les étoiles."
+        "Salle de bain. Sous-sol. Cuisine."
       ],
-      "alt": "Diapo avec le numéro 1, un titre et deux lignes qui expliquent où trouver le lien d'avis."
+      "alt": "Chaque service en grosses lettres, dans son décor en 3D."
     },
     {
-      "titre": "Mets ce lien en code QR sur ta facture",
+      "titre": "Le client voit.",
       "lignes": [
-        "Sur la facture, la carte d'affaires, la porte du camion.",
-        "Le client scanne avec son cell. Il n'a rien à chercher."
+        "Et ta fiche, elle dit quoi?"
       ],
-      "alt": "Diapo avec le numéro 2, un titre et deux lignes sur les endroits où mettre le code QR."
-    },
-    {
-      "titre": "Écris à tes 10 derniers clients contents",
-      "lignes": [
-        "Ceux de cette année ont encore ton chantier en tête.",
-        "Un texto court avec ton lien, un client à la fois."
-      ],
-      "alt": "Diapo avec le numéro 3, un titre et deux lignes sur les anciens clients à relancer."
-    },
-    {
-      "titre": "Plus d'avis, en 3 gestes",
-      "lignes": [
-        "Copie ton lien d'avis sur ta fiche Google.",
-        "Mets-le en code QR sur ta facture.",
-        "Texte-le à tes 10 derniers clients contents."
-      ],
-      "alt": "Diapo de rappel avec un titre court et trois gestes à cocher."
+      "alt": "Un téléphone montre les trois pièces, puis la question finale."
     }
   ],
-  "photo": "house siding",
-  "legende": "Comment avoir plus d'avis Google pour ton entreprise de construction. Copie ton lien d'avis direct, mets-le en code QR sur ta facture, et texte-le à tes derniers clients contents. Moins le client cherche, plus il écrit. Attention : pas de rabais ni de cadeau en échange d'un avis, Google l'interdit. Combien d'avis as-tu sur ta fiche en ce moment?",
-  "hashtags": ["#construction", "#quebec", "#avisgoogle"]
+  "photo": "",
+  "legende": "Ta fiche Google dit juste « Rénovation »? Ton client, lui, cherche « salle de bain », « sous-sol » ou « cuisine ». Écris chaque service à part, avec les mots de tes clients. Ça se fait dans « Modifier les services », sur ta fiche, et c'est gratuit. Et la tienne, elle dit quoi en ce moment?",
+  "hashtags": [
+    "#construction",
+    "#quebec",
+    "#fichegoogle"
+  ]
 }

@@ -26,6 +26,9 @@
  * Les vidéos passent par jsDelivr, qui sert les fichiers du dépôt avec le bon
  * type ; raw.githubusercontent les sert comme des fichiers anonymes.
  *
+ * UN REEL (`reel` dans le journal) n'a qu'un conteneur, qui porte la video, la
+ * couverture et la legende. `images` ne contient alors que la couverture.
+ *
  * IL FAUT DEUX SECRETS DANS LE DÉPÔT (voir docs/AUTOMATISER-INSTAGRAM.md) :
  *   IG_USER_ID     l'identifiant du compte Instagram professionnel
  *   META_TOKEN     un jeton d'accès de longue durée
@@ -84,6 +87,7 @@ interface Entree {
   slug: string; angle: string; diapos: Diapo[];
   legende: string; hashtags: string[];
   date: string; images: string[]; videos?: string[]; publie: boolean;
+  reel?: string;
   fond?: string;
   publieLe?: string; urlInstagram?: string;
   /** Le numero du media chez Meta : social-mesurer.ts s'en sert pour lire les chiffres. */
@@ -196,33 +200,27 @@ async function enfantsSonores(e: Entree): Promise<string[] | null> {
   }
 }
 
-async function main() {
-  const entrees = journal();
-
-  // `e.images?.length` et pas `!e.publie` tout court : le journal peut encore
-  // contenir des entrees de l'epoque « une seule image », qui n'ont pas de
-  // tableau `images`. Les lire les ferait planter ici, sur une ligne qui n'a
-  // rien a voir avec la vraie cause.
-  const enAttente = entrees.filter((e) => !e.publie && e.images?.length);
-
-  if (enAttente.length === 0) {
-    console.log('Rien en attente de publication.');
-    return;
+/** Un Reel : un seul conteneur. Meta le traite ensuite en arriere-plan. */
+async function conteneurReel(e: Entree, legende: string, lieuId: string | null): Promise<string> {
+  const sha = execSync('git rev-parse HEAD', { cwd: RACINE }).toString().trim();
+  const base = `https://cdn.jsdelivr.net/gh/${DEPOT}@${sha}/public/social`;
+  for (const nom of [e.reel, e.images[0]]) {
+    if (!(await attendreImage(`${base}/${nom}`))) throw new Error(`${nom} n'est pas servi par jsDelivr`);
   }
-  // On ne publie que la plus récente. Si plusieurs se sont accumulées parce
-  // que les jetons manquaient, publier tout d'un coup ferait trois posts à la
-  // même minute — le meilleur moyen de se faire limiter par Instagram.
-  const e = enAttente[enAttente.length - 1];
-  console.log(`À publier : ${e.images.length} diapos — « ${e.diapos[0].titre} »`);
+  const c = await appeler(`${IG_USER_ID}/media`, {
+    media_type: 'REELS',
+    video_url: `${base}/${e.reel}`,
+    cover_url: `${base}/${e.images[0]}`,
+    caption: legende,
+    share_to_feed: 'true',
+    ...(lieuId ? { location_id: lieuId } : {}),
+  });
+  console.log(`  Reel ${c.id} envoyé`);
+  return c.id;
+}
 
-  if (!IG_USER_ID || !META_TOKEN) {
-    console.log('');
-    console.log("⏸  IG_USER_ID ou META_TOKEN absent : rien n'est publié.");
-    console.log('   Les images restent dans public/social/ et repartiront au');
-    console.log('   prochain passage. Voir docs/AUTOMATISER-INSTAGRAM.md.');
-    return;
-  }
-
+/** Un carrousel : un conteneur par diapo, puis le parent qui les assemble. */
+async function conteneurCarrousel(e: Entree, legende: string, lieuId: string | null): Promise<string> {
   const urls = e.images.map((nom) => `${BASE_IMAGES}/${nom}`);
 
   // Meta ira chercher chaque image lui-même : si une seule n'est pas encore
@@ -258,6 +256,43 @@ async function main() {
   await new Promise((r) => setTimeout(r, 10000));
 
   // 2. Le conteneur du carrousel. C'est lui, et lui seul, qui porte la légende.
+  const parent = await appeler(`${IG_USER_ID}/media`, {
+    media_type: 'CAROUSEL',
+    children: enfants.join(','),
+    caption: legende,
+    ...(lieuId ? { location_id: lieuId } : {}),
+  });
+  console.log(`  carrousel ${parent.id} assemblé`);
+  return parent.id;
+}
+
+async function main() {
+  const entrees = journal();
+
+  // `e.images?.length` et pas `!e.publie` tout court : le journal peut encore
+  // contenir des entrees de l'epoque « une seule image », qui n'ont pas de
+  // tableau `images`. Les lire les ferait planter ici, sur une ligne qui n'a
+  // rien a voir avec la vraie cause.
+  const enAttente = entrees.filter((e) => !e.publie && e.images?.length);
+
+  if (enAttente.length === 0) {
+    console.log('Rien en attente de publication.');
+    return;
+  }
+  // On ne publie que la plus récente. Si plusieurs se sont accumulées parce
+  // que les jetons manquaient, publier tout d'un coup ferait trois posts à la
+  // même minute — le meilleur moyen de se faire limiter par Instagram.
+  const e = enAttente[enAttente.length - 1];
+  console.log(`À publier : ${e.reel ? 'un Reel' : `${e.images.length} diapos`} — « ${e.diapos[0].titre} »`);
+
+  if (!IG_USER_ID || !META_TOKEN) {
+    console.log('');
+    console.log("⏸  IG_USER_ID ou META_TOKEN absent : rien n'est publié.");
+    console.log('   Les images restent dans public/social/ et repartiront au');
+    console.log('   prochain passage. Voir docs/AUTOMATISER-INSTAGRAM.md.');
+    return;
+  }
+
   // La legende, une ligne vide, puis les mots-clics. Les deux points seuls sur
   // leur ligne qui les separaient avant ne servaient a rien.
   const legende = `${e.legende}
@@ -266,23 +301,19 @@ ${e.hashtags.map((h) => (h.startsWith('#') ? h : `#${h}`)).join(' ')}`;
 
   const lieuId = await trouverLieu();
 
-  const parent = await appeler(`${IG_USER_ID}/media`, {
-    media_type: 'CAROUSEL',
-    children: enfants.join(','),
-    caption: legende,
-    ...(lieuId ? { location_id: lieuId } : {}),
-  });
-  console.log(`  carrousel ${parent.id} assemblé`);
+  const conteneur = e.reel
+    ? await conteneurReel(e, legende, lieuId)
+    : await conteneurCarrousel(e, legende, lieuId);
 
   // Le parent aussi se traite en arriere-plan, et beaucoup plus longtemps
   // quand ses enfants sont des videos. Une pause fixe de 8 s a fait echouer
   // le 3 dec. 2026 (« Media ID is not available », 9007) : on attend donc
   // que Meta dise FINISHED, comme pour chaque diapo.
-  await attendreTraitement(parent.id);
+  await attendreTraitement(conteneur);
 
   // 3. La publication.
   const publie = await appeler(`${IG_USER_ID}/media_publish`, {
-    creation_id: parent.id,
+    creation_id: conteneur,
   });
 
   // Le vrai lien se DEMANDE, il ne se construit pas.
