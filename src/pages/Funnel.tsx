@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Check, Clock, ShieldCheck } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { mesurerLead } from '../lib/mesure';
+import AvisFormulaire from '../components/AvisFormulaire';
 
 /**
  * Funnel — le questionnaire de soumission.
@@ -454,6 +455,7 @@ export default function Funnel() {
                   'Envoyer ma demande'
                 )}
               </button>
+              <AvisFormulaire className="mt-5" />
             </div>
           )}
 

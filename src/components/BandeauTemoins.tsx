@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
-
-declare function gtag(...args: unknown[]): void;
-
-const CLE = 'propulsite-temoins';
+import { choisirTemoins, choixTemoins, surGererTemoins } from '../lib/mesure';
 
 /**
  * Bandeau de consentement aux témoins.
  *
  * La Loi 25 interdit de déposer un témoin de mesure d'audience avant d'avoir
- * obtenu un consentement libre et éclairé. Google Analytics part donc en mode
- * « denied » (voir index.html) et n'est activé que si le visiteur accepte ici.
+ * obtenu un consentement libre et éclairé. Google Analytics n'est donc même pas
+ * chargé tant que le visiteur n'a pas accepté ici (voir lib/mesure.ts). Le lien
+ * « Gérer les témoins » du pied de page rouvre ce bandeau.
  *
  * Refuser doit être aussi facile qu'accepter : les deux boutons ont le même
  * poids visuel et la même taille de cible.
@@ -21,25 +19,12 @@ export default function BandeauTemoins() {
 
     useEffect(() => {
         // On n'affiche le bandeau que si aucun choix n'a encore été fait.
-        try {
-            if (!localStorage.getItem(CLE)) setVisible(true);
-        } catch {
-            // Navigateur qui bloque le stockage : on demande à chaque visite.
-            setVisible(true);
-        }
+        if (!choixTemoins()) setVisible(true);
+        return surGererTemoins(() => setVisible(true));
     }, []);
 
     const repondre = (accepte: boolean) => {
-        try {
-            localStorage.setItem(CLE, accepte ? 'accepte' : 'refuse');
-        } catch {
-            // Tant pis pour la mémoire, le choix s'applique quand même.
-        }
-        if (typeof gtag !== 'undefined') {
-            gtag('consent', 'update', {
-                analytics_storage: accepte ? 'granted' : 'denied',
-            });
-        }
+        choisirTemoins(accepte);
         setVisible(false);
     };
 

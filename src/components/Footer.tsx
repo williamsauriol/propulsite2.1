@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { gererTemoins } from '../lib/mesure';
 import { Facebook, Instagram } from 'lucide-react';
 import { SECTEURS } from '../constants/secteursData';
 import { INSTAGRAM, FACEBOOK } from '../constants/reseaux';
@@ -169,10 +170,12 @@ export default function Footer() {
                     <p className="text-white/40 text-xs">
                         © {new Date().getFullYear()} Tous droits réservés. Agence Propulsite. <span className="text-white/30">NEQ&nbsp;2282389883</span>
                     </p>
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
                         <Link to="/legal#confidentialite" className="text-white/40 hover:text-white transition-colors text-xs">Politique de confidentialité</Link>
                         <span className="text-white/20">•</span>
                         <Link to="/legal#conditions" className="text-white/40 hover:text-white transition-colors text-xs">Conditions d'utilisation</Link>
+                        <span className="text-white/20">•</span>
+                        <button type="button" onClick={gererTemoins} className="text-white/40 hover:text-white transition-colors text-xs min-h-[24px]">Gérer les témoins</button>
                     </div>
                 </div>
             </div>

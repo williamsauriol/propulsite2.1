@@ -20,23 +20,15 @@ import SecteurDetail from './pages/SecteurDetail';
 import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 import BandeauTemoins from './components/BandeauTemoins';
-import { mesurerAppel } from './lib/mesure';
-
-// Déclaration de gtag pour TypeScript
-declare function gtag(...args: unknown[]): void;
+import { mesurerAppel, mesurerPage } from './lib/mesure';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
     // Tracking GA4 : envoie un page_view à chaque changement de route
-    if (typeof gtag !== 'undefined') {
-      gtag('event', 'page_view', {
-        page_path: pathname,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    }
+    // (rien ne part si le visiteur n'a pas accepté les témoins)
+    mesurerPage();
   }, [pathname]);
   return null;
 }

@@ -6,6 +6,7 @@ import {
   MapPin, Star, Link2, FileCode2, Globe, AlertTriangle, RotateCcw,
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
+import AvisFormulaire from '../components/AvisFormulaire';
 import {
   CHIFFRES, MOTEURS, SOURCES_IA, LEVIERS, MYTHES, FAMILLES, QUESTIONS, VERDICTS, FAQ, SOURCES,
 } from '../constants/geoData';
@@ -591,9 +592,7 @@ function Test() {
             >
               {envoi === 'encours' ? 'Envoi…' : 'Faire corriger ça'} <ArrowRight className="w-4 h-4" />
             </button>
-            <p className="text-white/25 text-[11px] leading-snug text-center pt-1">
-              Vos réponses partent avec le message. Aucune autre utilisation.
-            </p>
+            <AvisFormulaire className="pt-1" />
           </form>
         )}
 

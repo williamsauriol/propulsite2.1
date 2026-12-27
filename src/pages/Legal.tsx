@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import LiquidGlassCard from '../components/LiquidGlassCard';
 import { Shield, FileText } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { gererTemoins } from '../lib/mesure';
 
 export default function Legal() {
     usePageMeta(
@@ -39,7 +40,10 @@ export default function Legal() {
                     <h1 className="text-4xl md:text-5xl font-black mb-4 text-white">
                         POLITIQUE & <span className="text-accent-blue italic">CONDITIONS</span>
                     </h1>
-                    <p className="text-white/50">Dernière mise à jour : 4 septembre 2026</p>
+                    <p className="text-white/50">Dernière mise à jour : 27 décembre 2026</p>
+                    <p className="text-white/50 text-sm mt-2 max-w-2xl mx-auto">
+                        Ce qui a changé : nos fournisseurs et les renseignements recueillis sont décrits plus précisément, et Google Analytics ne se charge plus du tout sans votre accord.
+                    </p>
                 </div>
 
                 {/* Custom Tabs */}
@@ -121,17 +125,19 @@ export default function Legal() {
                                             <span className="text-accent-blue">3.</span> Renseignements que nous recueillons
                                         </h3>
                                         <p className="leading-relaxed mb-3">
-                                            <strong className="text-white">Ce que vous nous donnez vous-même</strong>, en remplissant le formulaire de contact ou de soumission :
+                                            <strong className="text-white">Ce que vous nous donnez vous-même</strong>, en remplissant un de nos formulaires (contact, soumission ou diagnostic GEO) :
                                         </p>
                                         <ul className="list-disc list-inside space-y-2 text-white/70 ml-4">
                                             <li>Votre nom</li>
                                             <li>Votre adresse courriel</li>
                                             <li>Votre numéro de téléphone, si vous le fournissez</li>
                                             <li>Le nom de votre entreprise, si vous le fournissez</li>
+                                            <li>Votre métier, votre ville ou le secteur que vous desservez</li>
+                                            <li>Vos réponses aux questions : votre site actuel, vos besoins, votre échéance, votre diagnostic, comment vous nous avez trouvés</li>
                                             <li>Toute information que vous choisissez d'écrire dans votre message</li>
                                         </ul>
                                         <p className="leading-relaxed mb-3 mt-5">
-                                            <strong className="text-white">Ce qui est recueilli automatiquement</strong> quand vous naviguez sur le site, au moyen de Google Analytics :
+                                            <strong className="text-white">Ce qui est recueilli automatiquement</strong> quand vous naviguez sur le site, au moyen de Google Analytics et seulement si vous l'acceptez :
                                         </p>
                                         <ul className="list-disc list-inside space-y-2 text-white/70 ml-4">
                                             <li>Les pages que vous consultez et le temps que vous y passez</li>
@@ -139,6 +145,9 @@ export default function Legal() {
                                             <li>Une région approximative (ville ou région, jamais une adresse précise)</li>
                                             <li>Le site ou le moteur de recherche qui vous a amené chez nous</li>
                                         </ul>
+                                        <p className="leading-relaxed mt-3">
+                                            Vercel, notre hébergeur, compte aussi les visites, sans témoin : page consultée, site de provenance, type d'appareil, navigateur et région approximative. Ce compte se fait même si vous refusez Google Analytics.
+                                        </p>
                                         <p className="leading-relaxed mt-3">
                                             Nous ne recueillons aucune donnée de paiement sur ce site, ni aucun renseignement sensible au sens de la loi.
                                         </p>
@@ -164,14 +173,16 @@ export default function Legal() {
                                             <span className="text-accent-blue">5.</span> Témoins (cookies)
                                         </h3>
                                         <p className="leading-relaxed mb-3">
-                                            Un témoin est un petit fichier déposé dans votre navigateur. Nous en utilisons de deux sortes :
+                                            Un témoin est un petit fichier déposé dans votre navigateur. Voici ce que le site y dépose ou y garde :
                                         </p>
                                         <ul className="list-disc list-inside space-y-2 text-white/70 ml-4">
-                                            <li><strong className="text-white/90">Témoins nécessaires</strong> — ils font fonctionner le site. Ils ne demandent pas votre consentement.</li>
-                                            <li><strong className="text-white/90">Témoins de mesure d'audience</strong> — déposés par Google Analytics pour compter les visites. Ils ne sont activés qu'avec votre consentement.</li>
+                                            <li><strong className="text-white/90">Mémoire du site</strong> — votre choix sur les témoins, les avis que vous avez fermés, et le brouillon de votre demande de soumission. Le brouillon peut contenir votre nom et vos coordonnées. Il reste dans votre navigateur et s'efface quand vous envoyez la demande.</li>
+                                            <li><strong className="text-white/90">Témoins de mesure d'audience</strong> — déposés par Google Analytics pour compter les visites. Tant que vous n'acceptez pas, Google Analytics n'est pas chargé et ne reçoit rien.</li>
                                         </ul>
                                         <p className="leading-relaxed mt-3">
-                                            Vous pouvez retirer votre consentement en tout temps, ou bloquer les témoins directement dans les réglages de votre navigateur. Le site continue de fonctionner normalement sans eux.
+                                            Vous pouvez changer d'idée en tout temps :{' '}
+                                            <button type="button" onClick={gererTemoins} className="text-accent-blue hover:underline">gérer les témoins</button>.
+                                            {' '}Le même lien se trouve au bas de chaque page. Si vous refusez, les témoins de Google Analytics sont effacés. Le site fonctionne pareil sans eux.
                                         </p>
                                     </section>
 
@@ -183,11 +194,12 @@ export default function Legal() {
                                             Nous ne vendons ni ne louons vos renseignements. Ils sont communiqués uniquement aux fournisseurs qui nous permettent de faire fonctionner le site et de vous répondre :
                                         </p>
                                         <ul className="list-disc list-inside space-y-2 text-white/70 ml-4">
-                                            <li><strong className="text-white/90">Vercel</strong> — hébergement du site</li>
-                                            <li><strong className="text-white/90">Google</strong> — mesure d'audience (Analytics) et courriel (Gmail)</li>
+                                            <li><strong className="text-white/90">FormSubmit</strong> — transmission de nos formulaires jusqu'à notre courriel</li>
+                                            <li><strong className="text-white/90">Vercel</strong> — hébergement du site et compte des visites</li>
+                                            <li><strong className="text-white/90">Google</strong> — courriel (Gmail), polices de caractères du site, et mesure d'audience (Analytics) si vous l'acceptez</li>
                                         </ul>
                                         <p className="leading-relaxed mt-3">
-                                            Ces fournisseurs peuvent conserver des données à l'extérieur du Québec, notamment aux États-Unis. Avant de les utiliser, nous avons vérifié qu'ils offrent une protection adéquate. Nous pouvons aussi devoir communiquer des renseignements si la loi nous y oblige.
+                                            Ces fournisseurs peuvent conserver des données à l'extérieur du Québec, notamment aux États-Unis. Nous pouvons aussi devoir communiquer des renseignements si la loi nous y oblige.
                                         </p>
                                     </section>
 
@@ -197,8 +209,9 @@ export default function Legal() {
                                         </h3>
                                         <ul className="list-disc list-inside space-y-2 text-white/70 ml-4">
                                             <li><strong className="text-white/90">Demande sans suite</strong> — 24 mois, puis destruction</li>
+                                            <li><strong className="text-white/90">Copie chez FormSubmit</strong> — 30 jours, selon ce fournisseur</li>
                                             <li><strong className="text-white/90">Dossier client</strong> — 7 ans après la fin du mandat, pour nos obligations fiscales</li>
-                                            <li><strong className="text-white/90">Données d'audience</strong> — 14 mois, puis suppression automatique</li>
+                                            <li><strong className="text-white/90">Données de Google Analytics</strong> — 2 mois pour le détail des visites, et 14 mois après votre dernière visite pour les données liées à votre navigateur. La suppression est automatique.</li>
                                         </ul>
                                         <p className="leading-relaxed mt-3">
                                             Passé ces délais, les renseignements sont détruits ou rendus anonymes.
@@ -236,7 +249,7 @@ export default function Legal() {
                                             <span className="text-accent-blue">10.</span> En cas d'incident
                                         </h3>
                                         <p className="leading-relaxed">
-                                            Nous tenons un registre des incidents de confidentialité. Si un incident présentait un risque de préjudice sérieux, nous en aviserions sans délai les personnes concernées ainsi que la Commission d'accès à l'information du Québec, comme la loi l'exige.
+                                            Si un incident de confidentialité présentait un risque de préjudice sérieux, nous en aviserions sans délai les personnes concernées ainsi que la Commission d'accès à l'information du Québec, comme la loi l'exige.
                                         </p>
                                     </section>
 
@@ -308,7 +321,6 @@ export default function Legal() {
                                             <li>Référencement naturel (SEO) et optimisation pour les moteurs de réponse (GEO)</li>
                                             <li>Gestion de campagnes Google Ads et de publicité Facebook</li>
                                             <li>Gestion de médias sociaux</li>
-                                            <li>Intégration d'agents conversationnels</li>
                                         </ul>
                                         <p className="leading-relaxed mt-3">
                                             Les descriptions publiées sur ce site sont fournies à titre informatif. Elles ne constituent ni une offre ferme ni un engagement contractuel.

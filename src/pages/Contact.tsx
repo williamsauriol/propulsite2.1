@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { mesurerLead } from '../lib/mesure';
+import AvisFormulaire from '../components/AvisFormulaire';
 
 /**
  * Contact — parler à quelqu'un, vite.
@@ -339,6 +340,7 @@ export default function Contact() {
                       <>Envoyer <Send className="w-4 h-4" /></>
                     )}
                   </button>
+                  <AvisFormulaire />
                 </form>
               )}
             </div>
