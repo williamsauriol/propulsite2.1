@@ -303,9 +303,9 @@ const routes: RouteMeta[] = [
     changefreq: 'monthly',
     lastmod: LASTMOD_DEC,
   },
-  // Une page par question. Le type QAPage decrit exactement ce qu'est la page :
-  // une question unique et sa reponse. C'est ce que les moteurs de reponse
-  // lisent pour decider quel passage citer.
+  // Une page par question, en FAQPage : la reponse vient de l'entreprise. QAPage
+  // est reserve aux pages ou les visiteurs peuvent repondre, et Google y reclame
+  // des votes, des dates et des auteurs qui n'existent pas ici.
   ...QUESTIONS.filter((q) => !q.renvoi).map((q) => ({
     path: `/questions/${q.slug}`,
     title: `${q.metaTitle} | Propulsite`,
@@ -313,20 +313,15 @@ const routes: RouteMeta[] = [
     jsonLd: [
       {
         '@context': 'https://schema.org',
-        '@type': 'QAPage',
+        '@type': 'FAQPage',
         inLanguage: 'fr-CA',
-        mainEntity: {
-          '@type': 'Question',
-          name: q.question,
-          text: q.question,
-          answerCount: 1,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: q.reponseCourte,
-            url: `${SITE_URL}/questions/${q.slug}`,
-            author: { '@type': 'Person', name: 'William Sauriol' },
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: q.question,
+            acceptedAnswer: { '@type': 'Answer', text: q.reponseCourte },
           },
-        },
+        ],
       },
       breadcrumb([
         { name: 'Accueil', url: `${SITE_URL}/` },
