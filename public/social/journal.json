@@ -925,5 +925,45 @@
       "partages": 0,
       "vues": 0
     }
+  },
+  {
+    "format": "avant-apres",
+    "slug": "reel-services-fiche-google",
+    "angle": "Reel : écrire chaque service sur sa fiche Google",
+    "reel": "2026-12-30-reel-services.mp4",
+    "diapos": [
+      {
+        "titre": "Ta fiche dit « Rénovation ». Le client devine.",
+        "lignes": [],
+        "alt": "Un marteau au-dessus des mots « Ta fiche dit Rénovation », en lettres 3D blanches sur fond bleu nuit."
+      },
+      {
+        "titre": "Écris chaque service.",
+        "lignes": [
+          "Salle de bain. Sous-sol. Cuisine."
+        ],
+        "alt": "Chaque service en grosses lettres, dans son décor en 3D."
+      },
+      {
+        "titre": "Le client voit.",
+        "lignes": [
+          "Et ta fiche, elle dit quoi?"
+        ],
+        "alt": "Un téléphone montre les trois pièces, puis la question finale."
+      }
+    ],
+    "photo": "",
+    "legende": "Ta fiche Google dit juste « Rénovation »? Ton client, lui, cherche « salle de bain », « sous-sol » ou « cuisine ». Écris chaque service à part, avec les mots de tes clients. Ça se fait dans « Modifier les services », sur ta fiche, et c'est gratuit. Et la tienne, elle dit quoi en ce moment?",
+    "hashtags": [
+      "#construction",
+      "#quebec",
+      "#fichegoogle"
+    ],
+    "date": "2026-12-30",
+    "images": [
+      "2026-12-30-reel-services.jpg"
+    ],
+    "publie": false,
+    "jugement": "écrite d’avance, relue avec William"
   }
 ]
