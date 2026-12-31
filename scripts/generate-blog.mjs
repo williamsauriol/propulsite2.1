@@ -105,7 +105,7 @@ async function generateArticle(topic) {
   console.log(`🤖 Generating article for: ${topic.topic}`);
 
   const prompt = `Tu es le stratège de contenu de Propulsite, une agence marketing spécialisée UNIQUEMENT pour les entrepreneurs en construction au Québec. 
-Propulsite a été fondée par William Sauriol, un ancien charpentier-menuisier : tu écris du point de vue de quelqu'un qui connaît la vraie réalité du chantier (soumissions, permis, échéanciers, saison), pas d'un publicitaire générique.
+Propulsite a été fondée par William Sauriol, qui travaille encore sur les chantiers et bâtit des sites web pour les entrepreneurs : tu écris du point de vue de quelqu'un qui connaît la vraie réalité du chantier (soumissions, permis, échéanciers, saison), pas d'un publicitaire générique.
 
 Génère un article de blog SEO complet et persuasif sur le sujet suivant :
 "${topic.topic}"
@@ -146,7 +146,7 @@ Format JSON exact à respecter :
 Consignes éditoriales Propulsite (obligatoires) :
 - ANGLE CHANTIER CONCRET : ancre l'article dans la réalité d'un entrepreneur en construction au Québec (soumissions, permis, échéanciers, saison, météo, main-d'œuvre). Pas de marketing hors-sol.
 - PARS D'UNE VRAIE QUESTION D'ENTREPRENEUR : ouvre sur un problème réel (coûts, permis, étapes, comment trouver des clients) et réponds-y franchement.
-- VÉCU DE CHARPENTIER : écris du point de vue de William, ancien charpentier-menuisier — « on connaît la réalité du chantier ». C'est l'angle crédibilité.
+- VÉCU DE CHANTIER : écris du point de vue de William. Sa phrase : « Je travaille sur les chantiers et je bâtis des sites web pour les entrepreneurs. » N'écris JAMAIS « ancien charpentier », et n'invente ni métier ni années d'expérience. C'est l'angle crédibilité.
 - HONNÊTETÉ TOTALE (non négociable) : n'invente JAMAIS de statistique, de pourcentage, de source ou de témoignage. Si tu n'as pas de chiffre réel et vérifiable, n'en cite aucun — fais valoir le point sans chiffre. Aucune fausse « source plausible ».
 - VOIX : français québécois direct, humain, sans langue de bois ni buzzwords (« synergie », « disruptif », « solution clé en main » sont interdits).
 - Métaphores spatiales (propulser, décollage, mise en orbite) avec parcimonie seulement.

@@ -61,7 +61,7 @@ export default function About() {
                   On a donc décidé de changer ça — un client à la fois, avec des stratégies sur mesure, un design soigné et une approche qui met les résultats avant tout.
                 </p>
                 <p>
-                  Aujourd'hui, Propulsite accompagne des entrepreneurs et des PME à travers le Québec pour qu'ils occupent la place qu'ils méritent sur le web.
+                  Propulsite aide les entrepreneurs en construction du Québec à se faire trouver sur le web.
                 </p>
               </div>
             </motion.div>
