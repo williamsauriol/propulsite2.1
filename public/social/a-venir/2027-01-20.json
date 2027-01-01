@@ -1,52 +1,40 @@
 {
   "format": "avant-apres",
-  "slug": "services-fiche-google-vides",
-  "angle": "Section Services de la fiche Google",
+  "slug": "reel-batisse-vieux-site",
+  "angle": "Reel : le vieux site web est une vieille bâtisse, on la démolit et on en bâtit une neuve",
+  "reel": "2027-01-20-reel-batisse.mp4",
+  "couverture": "2027-01-20-reel-batisse.jpg",
   "diapos": [
     {
-      "titre": "Ta fiche dit « Rénovation ». Le client devine.",
+      "titre": "Ton site web a l'air de ça?",
       "lignes": [],
-      "alt": "Diapo d'accroche : un seul grand titre centré, sans autre texte."
+      "alt": "Une vieille bâtisse abandonnée sous la pluie, la nuit, avec une enseigne au néon « Ton site web »."
     },
     {
-      "titre": "Ta liste de services sur Google",
+      "titre": "Le client passe tout droit. Le suivant aussi.",
       "lignes": [
-        "« Rénovation », un seul mot, rien d'autre.",
-        "« Salle de bain », « Sous-sol », « Cuisine », un par un."
+        "Et tu le sais pas."
       ],
-      "alt": "Diapo avant-après : un titre, puis une liste d'un seul mot vague et sa version avec chaque service écrit à part."
+      "alt": "Un pick-up passe devant la bâtisse sans freiner, puis les lettres de l'enseigne s'éteignent une par une."
     },
     {
-      "titre": "La phrase sous chaque service",
-      "lignes": [
-        "« Travaux de qualité, prix compétitifs. »",
-        "« Sous-sol fini clé en main, permis de la ville inclus. »"
-      ],
-      "alt": "Diapo avant-après : un titre, puis une phrase creuse et sa version qui dit concrètement ce qui est fait."
+      "titre": "On jette ça à terre.",
+      "lignes": [],
+      "alt": "Une pelle mécanique arrache l'enseigne et la vieille bâtisse s'effondre dans la poussière."
     },
     {
-      "titre": "Ta zone desservie",
+      "titre": "On t'en bâtit un neuf.",
       "lignes": [
-        "« Province de Québec », ou rien du tout.",
-        "Tes vraies villes : Saint-Jérôme, Mirabel, Blainville."
+        "Le tien a l'air de quoi?"
       ],
-      "alt": "Diapo avant-après : un titre, puis une zone trop large et sa version qui nomme les villes vraiment desservies."
-    },
-    {
-      "titre": "À garder : tes services",
-      "lignes": [
-        "Le client tape « sous-sol », pas « rénovation ».",
-        "Écris chaque service avec les mots de tes clients.",
-        "Ça se fait dans « Modifier les services »."
-      ],
-      "alt": "Diapo de rappel : un titre court et trois lignes qui résument la règle."
+      "alt": "Un magasin neuf en cèdre et en verre se bâtit et s'allume, puis la vieille bâtisse et le neuf sont côte à côte."
     }
   ],
-  "photo": "drywall",
-  "legende": "Fiche Google pour entrepreneur en rénovation : remplis ta section Services. Beaucoup y mettent un seul mot, ou rien. Ton client, lui, tape « finition de sous-sol » ou « salle de bain ». Écris chaque service à part, avec une phrase simple, et nomme tes vraies villes dans ta zone desservie. Ça prend 15 minutes et c'est gratuit. Combien de services sont écrits sur ta fiche en ce moment?",
+  "photo": "",
+  "legende": "Un vieux site web d'entrepreneur en construction, c'est comme une bâtisse abandonnée au bord de la route. Le client freine même pas. Il passe tout droit, le suivant aussi, et personne te le dit. Ce soir, ouvre ton site sur ton cell et regarde-le comme si t'étais ton propre client. Est-ce que t'arrêterais?",
   "hashtags": [
     "#construction",
     "#quebec",
-    "#fichegoogle"
+    "#siteweb"
   ]
 }
